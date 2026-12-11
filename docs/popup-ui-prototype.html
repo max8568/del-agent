@@ -1,0 +1,667 @@
+<!doctype html>
+<!-- 20 disposable WinForms popup designs. Open this file directly or use ?variant=01 through ?variant=20. -->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代理刪除｜彈窗設計提案</title>
+<style>
+:root {
+  --bg: #FFFFFF;
+  --surface: #F6F7F9;
+  --border: #E2E5EA;
+  --ink: #1B1F26;
+  --muted: #5F6774;
+  --faint: #8A919C;
+  --accent: #2456C4;
+  --hover: #F3F5F8;
+  --sel: #EAF0FC;
+  --font: "IBM Plex Sans", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, "Microsoft JhengHei", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171B;
+    --surface: #1B1E23;
+    --border: #2B3038;
+    --ink: #E5E7EB;
+    --muted: #9AA1AC;
+    --faint: #737B87;
+    --accent: #86A8F7;
+    --hover: #1D2026;
+    --sel: #1E2840;
+  }
+}
+html { color-scheme: light dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font); }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button, select { border: 1px solid var(--border); border-radius: 5px; background: var(--bg); }
+button:hover:not(:disabled), select:hover { background: var(--hover); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+.site { max-width: 1376px; margin: auto; padding: 28px clamp(16px, 4vw, 56px) 102px; }
+.site-header { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 700; }
+.brand-mark { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--accent); }
+.mode { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.mode button { padding: 4px 11px; border-color: transparent; white-space: nowrap; background: transparent; color: var(--muted); font-size: 13px; }
+.mode button[aria-pressed="true"] { background: var(--bg); color: var(--ink); border-color: var(--border); font-weight: 700; }
+.intro { padding: 25px 0 22px; }
+h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.25; letter-spacing: -.035em; margin-bottom: 7px; }
+.intro p, #description { color: var(--muted); }
+.workspace { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 18px; align-items: start; }
+.catalog, .preview-panel { border: 1px solid var(--border); border-radius: 6px; min-width: 0; }
+.catalog h2 { padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--border); background: var(--surface); border-radius: 5px 5px 0 0; }
+.catalog-list { display: grid; gap: 2px; padding: 5px; max-height: min(690px, 67vh); overflow: auto; }
+.pick { display: flex; align-items: center; gap: 9px; text-align: left; padding: 4px 8px; min-height: 32px; border-color: transparent; background: transparent; font-size: 13px; }
+.pick[aria-current="true"] { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); background: var(--sel); color: var(--accent); font-weight: 700; }
+.number { font: 600 12px/1 var(--mono); color: var(--muted); }
+.pick[aria-current="true"] .number { color: currentColor; }
+.preview-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; }
+.current-title { display: flex; gap: 9px; align-items: baseline; }
+.current-title h2 { font-size: 18px; line-height: 1.3; }
+#description { font-size: 13px; margin-top: 3px; }
+.scenario { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.scenario select { padding: 5px 7px; color: var(--ink); max-width: 100%; background: var(--surface); }
+.stage {
+  display: grid; align-items: center; justify-items: center; min-width: 0; min-height: 534px;
+  padding: 22px clamp(8px, 2vw, 26px); border-block: 1px solid var(--border);
+  background-color: var(--surface);
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.stage > * { grid-area: 1 / 1; }
+.stage-overlay { align-self: stretch; justify-self: stretch; display: grid; place-items: center; background: #0b142340; border-radius: 6px; padding: 10px; }
+.stage-note { padding: 9px 16px; min-height: 40px; color: var(--muted); font-size: 13px; }
+.closed { display: grid; justify-items: center; gap: 10px; padding: 24px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; text-align: center; }
+.closed button { padding: 5px 12px; }
+.switcher {
+  position: fixed; z-index: 2; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; align-items: center;
+  gap: 5px; padding: 5px; max-width: calc(100vw - 20px); background: var(--bg); border: 1px solid var(--border);
+  box-shadow: 0 4px 20px #0b142326; border-radius: 7px;
+}
+.switcher button { width: 34px; min-height: 34px; background: var(--surface); }
+.switcher select { min-width: 0; padding: 5px; height: 34px; }
+.switcher span { white-space: nowrap; padding-right: 5px; font: 12px var(--mono); color: var(--muted); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 266px), 1fr)); gap: 12px; }
+.tile { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; }
+.tile:hover, .tile:focus-within { border-color: var(--accent); }
+.tile-art { height: 210px; display: grid; justify-items: center; align-items: center; overflow: hidden; background: var(--surface); border-bottom: 1px solid var(--border); }
+.tile-art .mock { zoom: .345; width: 704px; box-shadow: none; }
+.tile button.tile-copy { display: block; width: 100%; text-align: left; padding: 10px 12px; border: 0; border-radius: 0; }
+.tile button.tile-copy::after { content: ""; position: absolute; inset: 0; }
+.tile button.tile-copy:focus-visible { outline-offset: -3px; }
+.tile-copy strong { margin-left: 7px; }
+.tile-copy small { display: block; color: var(--muted); font-size: 12px; }
+
+/* Popup components. Each proposal gives the same controls a different hierarchy or density. */
+.mock {
+  --paper: #fff; --panel: #f8fafc; --line: #e2e8f0; --text: #172234; --soft: #4a5a70;
+  --key: #2456c4; --on-key: #fff; --hot: #a12525; --warn: #805010; --wash: #eaf0fc;
+  --round: 12px; --control: 6px; --pad: 20px; --gap: 12px;
+  color-scheme: light; width: min(100%, 704px); background: var(--paper); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--round); overflow: hidden;
+  font: 13px/1.45 "Segoe UI", "Microsoft JhengHei", system-ui, sans-serif;
+  box-shadow: 0 18px 42px #14223326, 0 2px 6px #14223312;
+}
+.mock button { border-color: var(--line); border-radius: var(--control); background: var(--paper); min-height: 31px; padding: 4px 9px; }
+.mock button:hover:not(:disabled) { background: var(--wash); color: var(--text); }
+.mock button:focus-visible { outline-color: var(--key); }
+.mock button:disabled { opacity: .55; }
+.mock button.primary { color: var(--on-key); background: var(--key); border-color: var(--key); font-weight: 700; }
+.mock button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--key) 86%, var(--paper)); color: var(--on-key); }
+.mock button.danger { background: var(--hot); color: #fff; border-color: var(--hot); }
+.mock button.danger:hover:not(:disabled) { background: color-mix(in srgb, var(--hot) 85%, #000); color: #fff; }
+.mock button.close { padding: 0; width: 30px; height: 30px; min-height: 0; flex: 0 0 30px; font: 20px/1 var(--font); background: var(--panel); color: var(--soft); }
+.mock .close:hover:not(:disabled) { background: var(--wash); }
+.main-win { display: grid; grid-template-areas: "head" "summary" "programs" "details" "actions"; gap: var(--gap); }
+.win-head { grid-area: head; display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 13px var(--pad) 0; }
+.win-name { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.win-glyph { display: grid; place-items: center; width: 27px; height: 27px; flex: 0 0 27px; border-radius: var(--control); background: var(--wash); color: var(--key); font: 700 16px/1 var(--mono); }
+.win-head strong { font-size: 15px; }
+.summary { grid-area: summary; margin-inline: var(--pad); min-width: 0; }
+.summary h3 { font-size: 21px; line-height: 1.2; letter-spacing: -.025em; }
+.summary p { color: var(--soft); margin-top: 4px; }
+.programs { grid-area: programs; margin-inline: var(--pad); min-width: 0; }
+.details { grid-area: details; margin-inline: var(--pad); min-width: 0; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; margin-bottom: 5px; font-weight: 700; }
+.section-head small { color: var(--soft); font-weight: 400; white-space: nowrap; }
+.program-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--control); }
+.program-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+.program-table th { font-weight: 600; color: var(--soft); background: var(--panel); white-space: nowrap; }
+.program-table td, .program-table th { padding: 6px 8px; vertical-align: middle; }
+.program-table td { border-top: 1px solid var(--line); }
+.program-table td:nth-child(2) { white-space: nowrap; }
+.program-table tbody tr:has(input:checked) { background: color-mix(in srgb, var(--wash) 60%, var(--paper)); }
+.program-table tbody tr:has(input:disabled) { color: var(--soft); }
+.process-choice { display: flex; gap: 6px; align-items: center; width: max-content; font-weight: 700; }
+.process-choice input { margin: 0; accent-color: var(--key); width: 15px; height: 15px; flex: 0 0 15px; }
+.program-table code { font: 11px/1.3 var(--mono); overflow-wrap: anywhere; }
+.program-table td:last-child { color: var(--soft); }
+.target-list { margin: 0; display: grid; gap: 1px; border: 1px solid var(--line); background: var(--line); border-radius: var(--control); overflow: hidden; }
+.target-list div { padding: 5px 9px; background: var(--panel); }
+.target-list dt { font: 600 11px/1.5 var(--mono); overflow-wrap: anywhere; }
+.target-list dd { color: var(--soft); font-size: 12px; }
+.actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px var(--pad); background: var(--panel); border-top: 1px solid var(--line); }
+.actions .primary { margin-left: auto; }
+.actions .admin { color: var(--key); }
+.empty-panel { padding: 10px; color: var(--soft); border: 1px dashed var(--line); border-radius: var(--control); }
+.confirm-win { width: min(100%, 390px); }
+.confirm-win .win-head { padding-bottom: 10px; }
+.confirm-copy { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 10px; padding: 6px var(--pad) 16px; }
+.confirm-copy h3 { font-size: 18px; line-height: 1.3; margin-bottom: 5px; }
+.confirm-copy p { color: var(--soft); }
+.severity { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--warn); background: var(--panel); font-weight: 800; }
+.confirm-win .actions { justify-content: flex-end; }
+.confirm-win .actions .primary { margin-left: 0; }
+
+/* 01–05: bottom band, command bar, split status, details on opposite sides. */
+.design-01 { --control: 99px; }
+.design-01 :is(.program-scroll, .target-list, .win-glyph, .empty-panel) { border-radius: 8px; }
+.design-01 .actions { min-height: 53px; }
+.design-01 .actions button { border-radius: 6px; } /* 02's squarer buttons */
+.design-01 .programs .section-head, .design-01 .details .section-head small { display: none; }
+.design-02 { --round: 6px; --pad: 15px; --gap: 8px; }
+.design-02.main-win { grid-template-areas: "head" "actions" "summary" "programs" "details"; padding-bottom: 14px; }
+.design-02 .actions { border-bottom: 1px solid var(--line); padding-block: 7px; }
+.design-02 .actions .primary { order: -1; margin: 0 auto 0 0; }
+.design-02.confirm-win .actions .primary { order: 0; margin: 0; }
+.design-03 { --round: 8px; --pad: 14px; --gap: 9px; }
+.design-03.main-win { grid-template-areas: "head head" "summary summary" "programs programs" "details actions"; grid-template-columns: minmax(0, 1fr) auto; padding-bottom: 13px; }
+.design-03 .summary { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; padding: 8px 11px; border: 1px solid var(--line); background: var(--panel); }
+.design-03 .summary h3 { font-size: 17px; }
+.design-03 .summary p { margin: 0; }
+.design-03.main-win .actions { display: grid; grid-template-columns: auto auto; border: 0; padding: 0 var(--pad) 0 0; background: none; align-content: end; }
+.design-03.main-win .actions .primary { grid-column: 1 / -1; margin: 0; }
+.design-04.main-win, .design-05.main-win { grid-template-columns: minmax(0, 1fr) minmax(0, .54fr); }
+.design-04.main-win { grid-template-areas: "head head" "summary summary" "programs details" "actions actions"; }
+.design-04 .programs, .design-05 .details { margin-right: 0; }
+.design-04 .details, .design-05 .programs { margin-left: 0; }
+.design-04 .program-table :is(th, td):nth-child(3), .design-05 .program-table :is(th, td):nth-child(3) { min-width: 110px; }
+.design-04 .details { background: var(--panel); padding: 9px; border: 1px solid var(--line); border-radius: 6px; }
+.design-04 .target-list { border: 0; }
+.design-05 { --paper: #fffefa; --panel: #f5f1e8; --line: #ddd5c7; --text: #2d2721; --soft: #5e5141; --wash: #f1e8d8; --key: #694b2f; --round: 4px; }
+.design-05.main-win { grid-template-areas: "head head" "summary summary" "details programs" "actions actions"; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); }
+.design-05 .summary { padding-left: 12px; border-left: 3px solid var(--key); }
+.design-05 .target-list { border-color: transparent; background: transparent; }
+.design-05 .target-list div + div { border-top: 1px solid var(--line); }
+
+/* 06–10: side command rail, status hero, inset sections, blue chrome, dense table. */
+.design-06 { --round: 7px; --pad: 16px; --gap: 9px; --control: 4px; }
+.design-06.main-win { grid-template-areas: "head head" "summary actions" "programs actions" "details actions"; grid-template-columns: minmax(0, 1fr) 175px; padding-bottom: 14px; }
+.design-06.main-win .actions { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; border: 1px solid var(--line); margin-right: var(--pad); padding: 9px; border-radius: 6px; }
+.design-06.main-win .actions .primary { order: -1; margin: 0; }
+.design-06 :is(.summary, .programs, .details) { margin-right: 0; }
+.design-07 { --paper: #fcfdfd; --panel: #edf5f1; --line: #d5e6dc; --text: #182c25; --soft: #415a50; --key: #23634d; --wash: #e2f0e8; --round: 16px; --control: 9px; }
+.design-07 .summary { padding: 12px 14px 12px 55px; background: var(--panel); border-radius: 10px; position: relative; }
+.design-07 .summary::before { content: "!"; position: absolute; top: 12px; left: 13px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--paper); color: var(--key); font-weight: 800; }
+.design-07 .actions .primary { order: -1; margin: 0 auto 0 0; }
+.design-07.confirm-win .actions .primary { order: 0; margin: 0; }
+.design-08 { --paper: #fbfaff; --panel: #f1eff9; --line: #dfdaec; --text: #29223c; --soft: #5a4f73; --key: #5b4693; --wash: #ece6fa; --round: 15px; --control: 8px; --pad: 15px; --gap: 8px; }
+.design-08 .summary { text-align: center; padding-block: 5px; }
+.design-08 :is(.programs, .details) { padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.design-08 :is(.program-scroll, .target-list div) { background: var(--paper); }
+.design-08 .actions { background: none; border: 0; justify-content: center; }
+.design-08 .actions .primary { margin: 0; }
+.design-09 { --key: #174eaa; --wash: #e5eefa; --round: 8px; --gap: 0px; }
+.design-09 .win-head, .design-09 .summary { background: #173d79; color: #fff; margin: 0; }
+.design-09 .win-head { padding-bottom: 10px; }
+.design-09 .summary { padding: 0 var(--pad) 15px; }
+.design-09 .summary p { color: #d9e6ff; }
+.design-09 :is(.programs, .details) { margin-top: 10px; }
+.design-09 .actions { margin-top: 12px; }
+.design-09.confirm-win .confirm-copy { padding-top: 12px; }
+.design-10 { --round: 4px; --pad: 12px; --gap: 6px; --control: 3px; }
+.design-10 .win-head { padding-block: 5px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.design-10 .summary h3 { font-size: 16px; }
+.design-10 .program-table :is(td, th) { padding: 3px 6px; }
+.design-10 .target-list div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 9px; padding: 3px 6px; }
+.design-10 .actions { padding-block: 5px; }
+
+/* 11–15: dark workbench, transcript, native title bar, amber warning, checklist. */
+.design-11, .design-12 { color-scheme: dark; --on-key: #101a27; --hot: #a42d32; }
+.design-11 { --paper: #202733; --panel: #283242; --line: #435069; --text: #eff4fb; --soft: #c0cadd; --key: #9fbcff; --wash: #313f5e; --warn: #ffcd8a; --round: 10px; }
+.design-11 .summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; border-bottom: 1px solid var(--line); padding-bottom: 9px; }
+.design-11 .actions { justify-content: space-between; }
+.design-11 .actions .primary { margin: 0; }
+.design-12 { --paper: #141b19; --panel: #1a2420; --line: #42564e; --text: #e4f5eb; --soft: #b6cdc0; --key: #a9e6bb; --wash: #293c33; --warn: #f9cd88; --round: 3px; --control: 2px; --pad: 14px; --gap: 8px; font-family: var(--mono); }
+.design-12 .win-head { border-bottom: 1px dashed var(--line); padding-bottom: 7px; }
+.design-12 .summary h3 { font-size: 18px; }
+.design-12 .programs .section-head::before, .design-12 .details .section-head::before { content: ">"; color: var(--key); }
+.design-12 .section-head { justify-content: flex-start; gap: 9px; }
+.design-12 .section-head small { margin-left: auto; }
+.design-12 .target-list div { background: var(--paper); }
+.design-12 .actions { border-top-style: dashed; }
+.design-13 { --round: 7px; --control: 4px; --pad: 13px; }
+.design-13 .win-head { background: #e9edf4; border-bottom: 1px solid var(--line); padding-top: 0; padding-right: 0; min-height: 33px; }
+.design-13 .win-head strong { font-size: 12px; }
+.design-13 .win-glyph { width: 17px; height: 17px; flex-basis: 17px; font-size: 12px; }
+.design-13 button.close { border: 0; border-radius: 0; width: 42px; flex-basis: 42px; min-height: 32px; background: transparent; }
+.design-13 .summary { padding-block: 4px; }
+.design-13 .confirm-copy { padding-top: 12px; }
+.design-13 .actions :is(.admin, .recheck) { border-color: transparent; background: transparent; }
+.design-14 { --paper: #fffdfa; --panel: #faf1e2; --line: #ecdec6; --text: #362718; --soft: #674e34; --key: #834a0d; --wash: #f8e9d0; --round: 8px; border-left: 5px solid var(--key); }
+.design-14.main-win { grid-template-areas: "head head" "summary programs" "details programs" "actions actions"; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); }
+.design-14 .programs { margin-left: 0; }
+.design-14 .summary, .design-14 .details { margin-right: 0; }
+.design-14 .summary h3 { font-size: 20px; }
+.design-14 .program-table :is(th, td):nth-child(3) { min-width: 100px; }
+.design-15 { --round: 15px; --key: #405879; --wash: #e8eff7; }
+.design-15 :is(.summary, .programs, .details) { position: relative; padding-left: 13px; margin-left: calc(var(--pad) + 5px); border-left: 1px solid var(--line); }
+.design-15 :is(.summary, .programs, .details)::before { content: ""; position: absolute; left: -4px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--key); }
+.design-15 .actions { margin-inline: var(--pad); padding-inline: 0; background: none; }
+
+/* 16–20: process cards, full-width action, file-first, floating dock, high contrast. */
+.design-16 { --paper: #f7f9fc; --panel: #edf2f8; --line: #dce4ed; --round: 15px; --control: 8px; --pad: 14px; --gap: 8px; }
+.design-16 .program-scroll { border: 0; }
+.design-16 .program-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.design-16 .program-table, .design-16 .program-table tbody { display: block; }
+.design-16 .program-table tbody { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.design-16 .program-table tr { display: block; border: 1px solid var(--line); border-radius: 8px; min-width: 0; background: #fff; }
+.design-16 .program-table td { display: block; border: 0; padding: 2px 6px; overflow-wrap: anywhere; }
+.design-16 .program-table td:first-child { padding-top: 5px; }
+.design-16 .program-table td:last-child { padding-bottom: 5px; }
+.design-16 .program-table td:not(:first-child)::before { content: attr(data-label) " "; color: var(--soft); font-weight: 600; }
+.design-17 { --round: 9px; --pad: 17px; --gap: 8px; }
+.design-17.main-win .actions { display: grid; grid-template-columns: repeat(3, auto); }
+.design-17.main-win .actions .primary { grid-column: 1 / -1; margin: 0; padding-block: 7px; }
+.design-18 { --paper: #fff; --panel: #f2f5f5; --line: #d7e2e1; --key: #266263; --wash: #e4f1ef; --round: 5px; }
+.design-18.main-win { grid-template-areas: "head" "summary" "details" "programs" "actions"; }
+.design-18 .target-list { grid-template-columns: 1fr 1fr; }
+.design-18 .target-list div { padding: 9px; }
+.design-18 .summary h3 { font-family: var(--font); }
+.design-19 { --paper: #f9fbff; --panel: #edf3fb; --line: #cfddf1; --key: #2a56a0; --wash: #eaf0ff; --round: 20px; --control: 10px; --pad: 17px; --gap: 10px; }
+.design-19 .win-head { padding-bottom: 7px; }
+.design-19 .summary { border-top: 1px solid var(--line); padding-top: 8px; }
+.design-19 .actions { margin: 0 auto 10px; max-width: calc(100% - 12px); border: 1px solid var(--line); border-radius: 13px; padding: 6px; box-shadow: 0 4px 9px #16264821; }
+.design-19 .actions .primary { margin: 0; }
+.design-20 { --paper: #fff; --panel: #f0f2f5; --line: #626d7b; --text: #15191f; --soft: #414a55; --key: #173e94; --wash: #e8eefc; --round: 0; --control: 2px; --gap: 9px; border-width: 2px; }
+.design-20 .win-head { border-bottom: 2px solid var(--line); padding-bottom: 8px; }
+.design-20 .summary h3 { font-size: 24px; }
+.design-20 .actions { border-top: 2px solid var(--line); }
+.design-20 .section-head { font-size: 14px; }
+.design-20 button { font-weight: 700; }
+
+/* Carry the popup language into the matching warning and notification. */
+.design-03.confirm-win .confirm-copy { margin: 0 var(--pad) 12px; padding: 10px; border: 1px solid var(--line); background: var(--panel); }
+.design-04.confirm-win .confirm-copy { grid-template-columns: 1fr auto; }
+.design-04.confirm-win .severity { grid-column: 2; grid-row: 1; }
+.design-04.confirm-win .confirm-copy > div { grid-column: 1; grid-row: 1; }
+.design-06.confirm-win .actions { display: grid; grid-template-columns: minmax(110px, 1fr); margin: 0 var(--pad) 13px; padding: 7px; border: 1px solid var(--line); border-radius: 6px; }
+.design-08.confirm-win .confirm-copy { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.design-10.confirm-win .win-head { padding-block: 4px; }
+.design-10.confirm-win .confirm-copy { padding-block: 8px; }
+.design-14.confirm-win .severity { border-radius: 4px; }
+.design-15.confirm-win .confirm-copy { border-left: 1px solid var(--line); margin-left: var(--pad); padding-left: 12px; }
+.design-17.confirm-win .actions { display: grid; grid-template-columns: 1fr; }
+
+@media (max-width: 950px) {
+  .workspace { grid-template-columns: 165px minmax(0, 1fr); gap: 12px; }
+}
+@media (max-width: 740px) {
+  .site { padding-top: 14px; }
+  .workspace { display: flex; flex-direction: column-reverse; }
+  .workspace > * { width: 100%; }
+  .catalog-list { grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); max-height: none; }
+  .stage { min-height: 460px; }
+}
+@media (max-width: 560px) {
+  .stage { padding-inline: 7px; }
+  .stage > .mock { --pad: 11px; }
+  .stage > .main-win { grid-template-columns: minmax(0, 1fr); }
+  .stage > :is(.design-03, .design-04, .design-05, .design-06, .design-14).main-win { grid-template-areas: "head" "summary" "programs" "details" "actions"; padding-bottom: 0; }
+  .stage > :is(.design-03, .design-06).main-win .actions { display: flex; flex-direction: row; margin: 0; border: 0; padding: 8px var(--pad); }
+  .stage > :is(.design-04, .design-05, .design-06, .design-14) :is(.summary, .programs, .details) { margin-inline: var(--pad); }
+  .stage > .design-16 .program-table tbody { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="site">
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">↳</span>代理刪除</div>
+    <div class="mode" role="group" aria-label="檢視方式">
+      <button type="button" id="single" aria-pressed="true">單組預覽</button>
+      <button type="button" id="overview" aria-pressed="false">20 組總覽</button>
+    </div>
+  </header>
+  <div class="intro">
+    <h1>彈窗設計提案</h1>
+    <p>比較 20 種版面。可切換彈窗情境、勾選程式與試按按鈕，所有操作皆為模擬。</p>
+  </div>
+  <div class="workspace" id="workspace">
+    <nav class="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">方案目錄</h2>
+      <div class="catalog-list" id="catalog"></div>
+    </nav>
+    <section class="preview-panel" aria-labelledby="name">
+      <div class="preview-toolbar">
+        <div>
+          <div class="current-title"><span class="number" id="number"></span><h2 id="name"></h2></div>
+          <p id="description"></p>
+        </div>
+        <label class="scenario">彈窗情境
+          <select id="scenario">
+            <option value="locked">主視窗 · 有程式佔用</option>
+            <option value="empty">主視窗 · 無法查到佔用程式</option>
+            <option value="admin">主視窗 · 系統管理員</option>
+            <option value="force">警告 · 強制結束程式</option>
+            <option value="explorer">警告 · 結束檔案總管</option>
+            <option value="error">通知 · 發生錯誤</option>
+            <option value="installed">通知 · 加入右鍵選單</option>
+            <option value="uninstalled">通知 · 移除右鍵選單</option>
+          </select>
+        </label>
+      </div>
+      <div class="stage" id="stage"></div>
+      <div class="stage-note" id="status" role="status">預覽使用範例資料。</div>
+    </section>
+  </div>
+  <section class="gallery" id="gallery" aria-label="20 組方案總覽" hidden></section>
+</main>
+<nav class="switcher" id="switcher" aria-label="快速切換方案">
+  <button type="button" id="previous" aria-label="上一組">←</button>
+  <select id="variant" aria-label="選擇方案"></select>
+  <button type="button" id="next" aria-label="下一組">→</button>
+  <span id="position"></span>
+</nav>
+<script>
+const designs = [
+  ['oCam 清爽底欄', '粗標題、圓形關閉鍵、冷灰底欄與藍色主按鈕。'],
+  ['頂部命令列', '處理、重查和取消集中在表格上方，主按鈕靠左。'],
+  ['橫向摘要', '狀態與說明並排，按鈕成組靠右，和原因區共享底部空間。'],
+  ['右側詳情', '佔用程式保持在左側，失敗原因固定在右欄。'],
+  ['左側檔案索引', '以檔案原因為閱讀起點，右側才列出佔用程式。'],
+  ['右側操作軌', '以直式按鈕列區分主要操作，留出整塊區域給清單和原因。'],
+  ['柔綠狀態面板', '大圖示和柔綠摘要先說明狀態，主操作置於底欄左側。'],
+  ['霧紫雙面板', '以兩塊內嵌面板整理程式和檔案，按鈕列置中。'],
+  ['藍色標頭', '狀態和標題合併成深藍色頂部，表格保持白底。'],
+  ['緊湊資料表', '短標題列、低列高和一行式原因，適合較小視窗。'],
+  ['石墨工作台', '深色視窗、橫向狀態摘要，以及分散對齊的底欄操作。'],
+  ['終端清單', '等寬字、虛線分隔和提示符號，方便掃讀路徑及 PID。'],
+  ['Windows 原生風', '細標題列、方形關閉區，以及低調的文字操作。'],
+  ['琥珀警示欄', '狀態和檔案原因疊在左側，佔用程式獨立成右欄。'],
+  ['垂直檢查清單', '用直線串起狀態、佔用程式與原因，依順序檢查。'],
+  ['程式卡片', '每個程式一張卡片，路徑、PID 和說明在卡片內堆疊。'],
+  ['通欄主按鈕', '底部三個次要操作並排，主操作獨佔一整列。'],
+  ['檔案優先', '先看並排的檔案原因，再往下查看佔用程式。'],
+  ['浮動操作列', '以獨立的圓角工具列集中操作，和視窗邊緣保留間距。'],
+  ['高對比方框', '深色粗框、較大狀態標題與清晰的按鈕邊界。']
+];
+
+const files = [
+  ['D:\\工作\\排程.xlsx', '正在使用中，無法移到資源回收筒。'],
+  ['D:\\工作\\變更紀錄.txt', '正在使用中，無法移到資源回收筒。']
+];
+const programs = [
+  ['EXCEL.EXE', '4820', 'C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE', files[0][0], '', true],
+  ['notepad.exe', '8176', 'C:\\Windows\\System32\\notepad.exe', files[1][0], '', true],
+  ['System', '4', '', files[1][0], '系統核心，無法結束', false]
+];
+const messages = {
+  force: ['強制結束程式', 'EXCEL.EXE 還在執行。強制結束後，未儲存的內容會遺失。', '強制結束', '!'],
+  explorer: ['結束檔案總管', '所有檔案總管視窗都會關閉，工作列會暫時消失。刪除完成後會自動重新開啟。', '結束檔案總管', '!'],
+  error: ['發生錯誤', '無法讀取要處理的項目清單。', '', '×'],
+  installed: ['已加入右鍵選單', '可以從檔案總管的右鍵選單開啟代理刪除。', '', '✓'],
+  uninstalled: ['已移除右鍵選單', '已從檔案總管的右鍵選單移除代理刪除。', '', '✓']
+};
+
+const byId = id => document.getElementById(id);
+const stage = byId('stage');
+const scenario = byId('scenario');
+const variant = byId('variant');
+const catalog = byId('catalog');
+const status = byId('status');
+const gallery = byId('gallery');
+
+const designId = index => String(index + 1).padStart(2, '0');
+function readDesign() {
+  const query = new URLSearchParams(location.search).get('variant');
+  const index = designs.findIndex((_, i) => designId(i) === query);
+  return index < 0 ? 0 : index;
+}
+
+let current = readDesign();
+let selection = new Set(['4820', '8176']);
+let pending = '';
+let closed = false;
+let warningFromMain = false;
+let focusReturn = '';
+
+function titleBar(title, action) {
+  return `<header class="win-head">
+    <div class="win-name"><span class="win-glyph" aria-hidden="true">↳</span><strong>${title}</strong></div>
+    <button type="button" class="close" data-action="${action}" aria-label="關閉視窗">×</button>
+  </header>`;
+}
+
+function processTable(checked) {
+  return `<div class="program-scroll" tabindex="0" role="region" aria-label="佔用程式表格，可橫向捲動">
+    <table class="program-table">
+      <thead><tr><th scope="col">程式名稱</th><th scope="col">PID</th><th scope="col">程式路徑</th><th scope="col">佔住的項目</th><th scope="col">說明</th></tr></thead>
+      <tbody>${programs.map(([name, pid, path, file, note, allowed]) => `<tr>
+        <td><label class="process-choice"><input type="checkbox" value="${pid}" ${allowed ? (checked.has(pid) ? 'checked' : '') : 'disabled'}>${name}</label></td>
+        <td data-label="PID"><code>${pid}</code></td>
+        <td data-label="路徑"><code>${path || '—'}</code></td>
+        <td data-label="項目"><code>${file}</code></td>
+        <td data-label="說明">${note || '—'}</td></tr>`).join('')}</tbody>
+    </table>
+  </div>`;
+}
+
+function mainWindow(id, view, checked, inactive = false) {
+  const admin = view === 'admin';
+  const empty = view === 'empty';
+  const title = admin ? '代理刪除（系統管理員）' : '代理刪除';
+  return `<article class="mock main-win design-${id}" aria-label="${title}" ${inactive ? 'inert' : ''}>
+    ${titleBar(title, 'close')}
+    <div class="summary">
+      <h3>有 2 個項目無法刪除</h3>
+      <p>${admin ? '結束佔用程式後，將回到原視窗刪除。' : empty ? '沒有查到佔用程式，可用系統管理員身分重新檢查。' : '下列程式正在使用這些項目。'}</p>
+    </div>
+    <section class="programs" aria-label="佔用程式">
+      <div class="section-head">佔用程式 <small>${empty ? '0 個' : `已勾選 <span class="checked-count">${checked.size}</span> 個`}</small></div>
+      ${empty ? '<p class="empty-panel">這次檢查沒有找到佔用程式。</p>' : processTable(checked)}
+    </section>
+    <section class="details" aria-label="未刪除的項目">
+      <div class="section-head">未刪除的項目 <small>2 個</small></div>
+      <dl class="target-list">${files.map(([path, reason]) => `<div><dt>${path}</dt><dd>${empty ? '刪除失敗，未查到佔用程式。' : reason}</dd></div>`).join('')}</dl>
+    </section>
+    <footer class="actions">
+      <button type="button" data-action="close">取消</button>
+      <button type="button" class="recheck" data-action="recheck">重新檢查</button>
+      <button type="button" class="admin" data-action="admin" ${admin ? 'hidden' : ''}>以系統管理員身分重新檢查</button>
+      <button type="button" class="primary" data-action="end" ${empty || !checked.size ? 'disabled' : ''}>${admin ? '結束程式並返回原視窗' : '結束勾選的程式並刪除'}</button>
+    </footer>
+  </article>`;
+}
+
+function messageWindow(id, key) {
+  const [title, copy, action, glyph] = messages[key];
+  return `<article class="mock confirm-win design-${id}" role="group" aria-label="${title}">
+    ${titleBar('代理刪除', 'dismiss')}
+    <div class="confirm-copy"><span class="severity" aria-hidden="true">${glyph}</span><div><h3>${title}</h3><p>${copy}</p></div></div>
+    <footer class="actions">
+      <button type="button" data-action="dismiss">${action ? '取消' : '確定'}</button>
+      ${action ? `<button type="button" class="primary danger" data-action="confirm">${action}</button>` : ''}
+    </footer>
+  </article>`;
+}
+
+function renderStage() {
+  const id = designId(current);
+  const view = scenario.value;
+  if (closed) {
+    stage.innerHTML = '<div class="closed"><p>視窗已關閉</p><button type="button" data-action="reopen">重新開啟預覽</button></div>';
+  } else if (pending) {
+    const backdrop = warningFromMain || pending === 'force' || pending === 'explorer';
+    stage.innerHTML = backdrop
+      ? mainWindow(id, warningFromMain ? view : 'locked', selection, true) + `<div class="stage-overlay">${messageWindow(id, pending)}</div>`
+      : messageWindow(id, pending);
+  } else {
+    stage.innerHTML = mainWindow(id, view, selection);
+  }
+}
+
+function resetStage() {
+  selection = new Set(['4820', '8176']);
+  pending = Object.hasOwn(messages, scenario.value) ? scenario.value : '';
+  closed = false;
+  warningFromMain = false;
+  focusReturn = '';
+  status.textContent = '預覽使用範例資料。';
+  renderStage();
+}
+
+function setDesign(index, updateUrl = true) {
+  current = (index + designs.length) % designs.length;
+  const id = designId(current);
+  const [name, description] = designs[current];
+  byId('number').textContent = id;
+  byId('name').textContent = name;
+  byId('description').textContent = description;
+  byId('position').textContent = `${id} / ${designs.length}`;
+  variant.value = id;
+  Array.from(catalog.children).forEach((button, i) => {
+    if (i === current) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+  if (updateUrl) {
+    const url = new URL(location.href);
+    url.searchParams.set('variant', id);
+    history.replaceState(null, '', url);
+  }
+  resetStage();
+}
+
+let galleryReady = false;
+function setOverview(show) {
+  if (show && !galleryReady) {
+    const sample = new Set(['4820', '8176']);
+    gallery.innerHTML = designs.map(([name, description], i) => {
+      const id = designId(i);
+      return `<article class="tile">
+        <div class="tile-art" aria-hidden="true" inert>${mainWindow(id, 'locked', sample)}</div>
+        <button class="tile-copy" type="button" data-index="${i}"><span class="number">${id}</span><strong>${name}</strong><small>${description}</small></button>
+      </article>`;
+    }).join('');
+    galleryReady = true;
+  }
+  byId('workspace').hidden = show;
+  byId('switcher').hidden = show;
+  gallery.hidden = !show;
+  byId('single').setAttribute('aria-pressed', String(!show));
+  byId('overview').setAttribute('aria-pressed', String(show));
+}
+
+function dismiss(accepted = false) {
+  const originalAction = focusReturn;
+  if (!warningFromMain) closed = true;
+  status.textContent = accepted ? '已確認。預覽沒有執行系統操作。'
+    : focusReturn ? '已取消本次模擬確認。' : '通知視窗已關閉。';
+  pending = '';
+  warningFromMain = false;
+  focusReturn = '';
+  renderStage();
+  stage.querySelector(`[data-action="${closed ? 'reopen' : originalAction}"]`)?.focus();
+}
+
+designs.forEach(([name], index) => {
+  const id = designId(index);
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'pick';
+  button.innerHTML = `<span class="number">${id}</span><span>${name}</span>`;
+  button.addEventListener('click', () => setDesign(index));
+  catalog.append(button);
+  variant.add(new Option(`${id} · ${name}`, id));
+});
+
+variant.addEventListener('change', () => setDesign(variant.selectedIndex));
+byId('previous').addEventListener('click', () => setDesign(current - 1));
+byId('next').addEventListener('click', () => setDesign(current + 1));
+scenario.addEventListener('change', resetStage);
+byId('single').addEventListener('click', () => setOverview(false));
+byId('overview').addEventListener('click', () => setOverview(true));
+gallery.addEventListener('click', event => {
+  const tile = event.target.closest('button[data-index]');
+  if (!tile) return;
+  setDesign(Number(tile.dataset.index));
+  setOverview(false);
+  byId('single').focus();
+  window.scrollTo(0, 0);
+});
+window.addEventListener('popstate', () => setDesign(readDesign(), false));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && pending && stage.contains(document.activeElement)) {
+    event.preventDefault();
+    dismiss();
+    return;
+  }
+  if (!gallery.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+      || event.target.closest('input, select, textarea, [contenteditable], .program-scroll')
+      || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  setDesign(current + (event.key === 'ArrowRight' ? 1 : -1));
+});
+
+stage.addEventListener('change', event => {
+  if (!event.target.matches('input[type="checkbox"]')) return;
+  const { value, checked } = event.target;
+  if (checked) selection.add(value);
+  else selection.delete(value);
+  stage.querySelector('.checked-count').textContent = selection.size;
+  stage.querySelector('[data-action="end"]').disabled = !selection.size;
+});
+
+stage.addEventListener('click', event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button || button.disabled) return;
+  switch (button.dataset.action) {
+    case 'close':
+      closed = true;
+      status.textContent = '已關閉主視窗。';
+      renderStage();
+      stage.querySelector('[data-action="reopen"]').focus();
+      break;
+    case 'reopen':
+      resetStage();
+      (stage.querySelector('.confirm-win .close') || stage.querySelector('.main-win .close')).focus();
+      break;
+    case 'admin':
+      scenario.value = 'admin';
+      resetStage();
+      status.textContent = '已切換至系統管理員情境。';
+      scenario.focus();
+      break;
+    case 'recheck':
+      status.textContent = '模擬檢查完成，仍有 2 個項目無法刪除。';
+      break;
+    case 'end':
+      if (selection.has('4820')) {
+        warningFromMain = true;
+        pending = 'force';
+        focusReturn = 'end';
+        renderStage();
+        stage.querySelector('.confirm-win .actions [data-action="dismiss"]').focus();
+      } else {
+        status.textContent = '已模擬處理勾選的程式。';
+      }
+      break;
+    case 'dismiss':
+      dismiss();
+      break;
+    case 'confirm':
+      dismiss(true);
+      break;
+  }
+});
+
+setDesign(current, false);
+</script>
+</body>
+</html>

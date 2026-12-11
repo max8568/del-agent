@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>代理刪除：視窗樣式 20 種</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --surface: #F6F7F9;
+  --border: #E2E5EA;
+  --ink: #1B1F26;
+  --muted: #5F6774;
+  --faint: #8A919C;
+  --accent: #2456C4;
+  --hover: #F3F5F8;
+  --a: #2456C4;
+  --a-soft: #EAF0FC;
+  --b: #8A6326;
+  --b-soft: #F5EFE4;
+  --font: "IBM Plex Sans", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, "Noto Sans TC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171B;
+    --surface: #1B1E23;
+    --border: #2B3038;
+    --ink: #E5E7EB;
+    --muted: #9AA1AC;
+    --faint: #737B87;
+    --accent: #86A8F7;
+    --hover: #1D2026;
+    --a: #86A8F7;
+    --a-soft: #1E2840;
+    --b: #D2A866;
+    --b-soft: #2E2618;
+  }
+}
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.85; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--surface); border: 1px solid var(--border); padding: .05em .4em; border-radius: 4px; overflow-wrap: anywhere; }
+
+/* ---- 頁面 ---- */
+main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 80px; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 4px; }
+.lead { color: var(--muted); margin: 0; max-width: 800px; font-size: 15px; line-height: 1.75; }
+.views { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 3px; flex: none; }
+.views button { font: inherit; font-size: 14px; border: 0; background: none; padding: 4px 14px; border-radius: 6px; color: var(--muted); cursor: pointer; }
+.views button.on { background: var(--bg); color: var(--ink); box-shadow: 0 0 0 1px var(--border); }
+
+.vhead { display: flex; gap: 12px; align-items: baseline; margin: 22px 0 0; flex-wrap: wrap; }
+.vhead .num { font-family: var(--mono); color: var(--accent); font-size: 15px; }
+.vhead b { font-size: 20px; font-weight: 600; }
+.vhead .size { margin-left: auto; color: var(--faint); font-family: var(--mono); font-size: 13px; }
+.vdesc { color: var(--muted); margin: 2px 0 14px; font-size: 15px; }
+.states { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+.states .lbl { color: var(--muted); font-size: 14px; margin-right: 4px; }
+.pill { font: inherit; font-size: 13.5px; line-height: 1; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); cursor: pointer; }
+.pill:hover { background: var(--hover); }
+.pill.on { background: var(--a-soft); border-color: var(--accent); color: var(--accent); }
+.stage { border-radius: 8px; border: 1px solid var(--border); padding: 40px 24px; display: flex; justify-content: safe center; align-items: safe center; overflow: auto; min-height: 620px; box-sizing: border-box; }
+.stage-in { position: relative; }
+.stage-in .over { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.gone { text-align: center; color: #64748B; font-size: 15px; }
+.gone button { margin-top: 10px; }
+.nav { display: flex; gap: 8px; align-items: center; margin: 16px 0 10px; flex-wrap: wrap; }
+.nav select { font: inherit; font-size: 14px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--ink); min-width: 260px; }
+.nav .hint { color: var(--faint); font-size: 13px; margin-left: 4px; }
+.nav .sp { flex: 1; }
+.pill.pick.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.grid20 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.grid20 button { position: relative; text-align: left; font: inherit; font-size: 12.5px; line-height: 1.35; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; min-height: 54px; }
+.grid20 button:hover { background: var(--hover); }
+.grid20 button .n { display: block; font-family: var(--mono); color: var(--faint); font-size: 11.5px; }
+.grid20 button.on { border-color: var(--accent); background: var(--a-soft); }
+.grid20 button.picked::after, .card.picked .cap b::after { content: "已選"; position: absolute; top: 5px; right: 6px; font-size: 11px; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 4px; line-height: 1.5; }
+.card.picked .cap b::after { position: static; margin-left: 8px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-top: 22px; }
+.card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--bg); text-align: left; font: inherit; color: inherit; padding: 0; display: flex; flex-direction: column; }
+.card:hover { border-color: var(--accent); }
+.card .shot { height: 236px; display: grid; place-items: center; overflow: hidden; }
+.card .shot > div { pointer-events: none; }
+.card .cap { padding: 10px 14px 12px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.6; }
+.card .cap b { font-weight: 600; }
+.card .cap span { display: block; color: var(--muted); font-size: 13px; }
+.picked-bar { margin-top: 20px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 15px; }
+.picked-bar .list { font-family: var(--mono); color: var(--accent); }
+.picked-bar .note { color: var(--muted); font-size: 13.5px; flex-basis: 100%; }
+[hidden] { display: none !important; }
+
+/* ---- 設計稿裡的視窗（顏色由每組方案設定） ---- */
+.pd {
+  --c-surface: #FFFFFF; --c-band: #F8FAFC; --c-border: #E2E8F0; --c-line: #EEF2F6;
+  --c-ink: #334155; --c-strong: #0F172A; --c-muted: #64748B; --c-dots: #94A3B8;
+  --c-field: #F1F5F9; --c-press: #E2E8F0; --c-press2: #CBD5E1; --c-hover: #F8FAFC;
+  --c-acc: #2563EB; --c-accH: #2055CA; --c-accP: #1B47A9; --c-accSoft: #EFF6FF; --c-accInk: #FFFFFF;
+  --c-danger: #DC2626; --c-dangerH: #B91C1C; --c-dangerP: #991B1B;
+  --c-warnBg: #FFFBEB; --c-warnBd: #FDE68A; --c-warnInk: #92400E;
+  --c-ok: #16A34A; --c-okSoft: #DCFCE7;
+  --rx: 12px; --rb: 999px; --bh: 36px;
+  position: relative; width: var(--w); height: var(--h); display: flex; flex-direction: column;
+  background: var(--c-surface); color: var(--c-ink); border-radius: 8px; overflow: hidden; text-align: left;
+  box-shadow: 0 0 0 1px var(--c-border), 0 18px 44px -10px rgba(15, 23, 42, .30), 0 3px 8px rgba(15, 23, 42, .06);
+  font: 13px/1.45 "Segoe UI Variable Text", "Segoe UI", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
+}
+.pd * { box-sizing: border-box; }
+.pd button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; text-align: inherit; }
+.pd svg { flex: none; }
+
+/* 標題 */
+.pd-hd { flex: none; display: flex; align-items: center; gap: 12px; padding: 16px 64px 12px 22px; min-height: 60px; }
+.pd-t { min-width: 0; }
+.pd-t b { font-size: 16px; font-weight: 700; color: var(--c-strong); }
+.pd-t .sub { display: block; color: var(--c-muted); margin-top: 1px; }
+.pd-x { position: absolute; right: 14px; top: 14px; width: 32px; height: 32px; border-radius: 50% !important; background: var(--c-field) !important; color: var(--c-muted) !important; display: grid; place-items: center; }
+.pd-x:hover { background: var(--c-press) !important; }
+.bdg { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--c-warnBg); color: var(--c-warnInk); }
+.bdg.ok { background: var(--c-okSoft); color: var(--c-ok); }
+.bdg.big { width: 52px; height: 52px; }
+.adm { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--c-accSoft); color: var(--c-acc); font-size: 12px; font-weight: 600; vertical-align: 2px; }
+
+/* Windows 標題列（只有 20 用） */
+.pd-tb { flex: none; height: 32px; display: flex; align-items: center; gap: 8px; padding-left: 12px; font-size: 12px; color: var(--c-strong); }
+.pd-tb .sp { flex: 1; }
+.pd-tb button { width: 46px; height: 32px; display: grid; place-items: center; border-radius: 0 !important; background: none !important; color: var(--c-strong) !important; }
+.pd-tb button:hover { background: rgba(0, 0, 0, .06) !important; }
+.pd-tb button.cl:hover { background: #C42B1C !important; color: #fff !important; }
+
+/* 內容 */
+.pd-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 0 22px 16px; }
+.pd-box { flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--c-border); border-radius: var(--rx); background: var(--c-surface); }
+.pd .cap { color: var(--c-muted); font-size: 12px; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+
+/* 勾選框（FrameCam 的 RoundCheckBox） */
+.pd-cb { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--c-press2) !important; background: var(--c-surface) !important; display: grid !important; place-items: center; flex: none; color: #fff; }
+.pd-cb svg { display: none; }
+.pd-cb:hover { border-color: var(--c-dots) !important; }
+.pd-cb.on { background: var(--c-acc) !important; border-color: var(--c-acc) !important; color: var(--c-accInk); }
+.pd-cb.on svg { display: block; }
+.pd-cb.off { background: var(--c-field) !important; border-color: var(--c-border) !important; cursor: default; }
+
+/* 程式圖示 */
+.pd-ic { width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; flex: none; color: #fff; font-weight: 700; font-size: 12px; font-family: "Segoe UI", sans-serif; }
+.dis .pd-ic { filter: grayscale(1); opacity: .55; }
+
+/* 表格 */
+.pd-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.pd-tbl th { position: sticky; top: 0; z-index: 1; background: var(--c-band); color: var(--c-muted); font-weight: 500; font-size: 12px; text-align: left; height: 34px; padding: 0 10px; border-bottom: 1px solid var(--c-border); white-space: nowrap; }
+.pd-tbl td { height: 40px; padding: 0 10px; border-bottom: 1px solid var(--c-line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pd-tbl tr:last-child td { border-bottom: 0; }
+.pd-tbl tbody tr[data-a] { cursor: pointer; }
+.pd-tbl tbody tr:hover td { background: var(--c-hover); }
+.pd-tbl td.c { padding-left: 14px; padding-right: 0; }
+.pd-tbl td.nm { color: var(--c-strong); }
+.pd-tbl td.num { font-variant-numeric: tabular-nums; }
+.pd-tbl tr.dis td { color: var(--c-dots); }
+.pd-tbl tr.dis td.rs { color: var(--c-muted); }
+
+/* 兩行列表 */
+.pd-r { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--c-line); width: 100%; }
+.pd-r:last-child { border-bottom: 0; }
+.pd-r[data-a] { cursor: pointer; }
+.pd-r[data-a]:hover { background: var(--c-hover); }
+.pd-r .m { flex: 1; min-width: 0; }
+.nm { color: var(--c-strong); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pid { color: var(--c-muted); font-weight: 400; font-size: 12px; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.meta { color: var(--c-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta.q { color: var(--c-ink); margin-top: 2px; }
+.dis .nm { color: var(--c-dots); }
+.pd-r .rt { flex: none; width: 210px; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.held { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; font-size: 12px; color: var(--c-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.held span { overflow: hidden; text-overflow: ellipsis; }
+.dis .held { color: var(--c-dots); }
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--c-field); color: var(--c-muted); white-space: nowrap; }
+.cnt { flex: none; color: var(--c-muted); font-size: 12px; white-space: nowrap; }
+.gi { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: none; background: var(--c-field); color: var(--c-muted); }
+
+/* 卡片 */
+.pd-cards { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; padding: 1px; }
+.pd-card { border: 1px solid var(--c-border); border-radius: var(--rx); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; background: var(--c-surface); }
+.pd-card[data-a] { cursor: pointer; }
+.pd-card[data-a]:hover { border-color: var(--c-press2); }
+.pd-card.sel { border-color: var(--c-acc); background: var(--c-accSoft); }
+.pd-card .top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pd-card .top .m { flex: 1; min-width: 0; }
+.pd-card .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; }
+
+/* 依項目分組 */
+.pd-grp .gh { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--c-band); border-bottom: 1px solid var(--c-line); position: sticky; top: 0; z-index: 1; }
+.pd-grp .gh .m { flex: 1; min-width: 0; }
+.pd-grp .pd-r { padding-left: 26px; }
+.pd-grp .pd-r .rt { width: 190px; }
+
+/* 刪不掉的項目 */
+.pd-det { flex: none; background: var(--c-field); border-radius: var(--rx); padding: 9px 14px 10px; }
+.pd-det.warn { background: var(--c-warnBg); border: 1px solid var(--c-warnBd); }
+.pd-det.warn .cap { color: var(--c-warnInk); font-weight: 600; }
+.pd-det .it { display: grid; grid-template-columns: 16px auto 1fr; gap: 8px; align-items: center; line-height: 1.7; color: var(--c-muted); }
+.pd-det .it .p { color: var(--c-strong); white-space: nowrap; }
+.pd-det .it .e { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+.pd-det.warn .it, .pd-det.warn .it .p { color: var(--c-warnInk); }
+.pd-call { flex: none; display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: var(--rx); background: var(--c-accSoft); color: var(--c-strong); }
+.pd-call svg { color: var(--c-acc); margin-top: 1px; }
+
+/* 數字 */
+.pd-stats { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pd-stats div { background: var(--c-field); border-radius: var(--rx); padding: 8px 14px; display: flex; align-items: baseline; gap: 6px; }
+.pd-stats b { font-size: 22px; font-weight: 700; color: var(--c-strong); font-variant-numeric: tabular-nums; }
+.pd-stats span { color: var(--c-muted); }
+.pd-stats div.a b { color: var(--c-acc); }
+
+/* 標籤、切換鈕 */
+.pd-chips { flex: none; display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { height: 30px; padding: 0 12px !important; border-radius: 999px; background: var(--c-field) !important; display: inline-flex !important; align-items: center; gap: 6px; color: var(--c-ink) !important; }
+.chip:hover { background: var(--c-press) !important; }
+.chip .n { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.chip.on { background: var(--c-acc) !important; color: var(--c-accInk) !important; }
+.chip.on .n { color: inherit; opacity: .75; }
+.pd-seg { flex: none; align-self: flex-start; display: inline-flex; background: var(--c-field); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg { height: 30px; padding: 0 16px !important; border-radius: 999px; color: var(--c-muted) !important; display: inline-flex !important; align-items: center; gap: 6px; }
+.seg:hover { background: var(--c-press) !important; }
+.seg.on { background: var(--c-acc) !important; color: var(--c-accInk) !important; }
+.seg .n { opacity: .75; }
+
+/* 左右兩欄 */
+.pd-split { flex: 1; min-height: 0; display: grid; grid-template-columns: 250px 1fr; gap: 14px; }
+.pd-tl { background: var(--c-field); border-radius: var(--rx); padding: 10px 6px 6px; overflow: auto; }
+.pd-tl .cap { padding: 0 8px; }
+.ti { width: 100%; display: flex !important; align-items: center; gap: 10px; padding: 9px 10px !important; border-radius: 9px; margin-top: 2px; }
+.ti:hover { background: var(--c-press) !important; }
+.ti.on { background: var(--c-surface) !important; box-shadow: 0 0 0 1px var(--c-border), 0 1px 2px rgba(15, 23, 42, .06); }
+.ti .m { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ti .gi { background: var(--c-surface); }
+.ti.on .gi { background: var(--c-accSoft); color: var(--c-acc); }
+.pd-sr { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.pd-sr .err { flex: none; display: flex; align-items: center; gap: 8px; color: var(--c-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 右側說明欄 */
+.pd-body.row { flex-direction: row; padding: 0; gap: 0; }
+.pd-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 0 18px 16px 22px; }
+.pd-as { flex: none; width: 280px; background: var(--c-band); border-left: 1px solid var(--c-border); padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; overflow: auto; margin-top: -60px; padding-top: 74px; }
+.pd-as .tg { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--c-line); }
+.pd-as .tg .m { min-width: 0; }
+.pd-as .tg .meta { white-space: normal; }
+.pd-as .help { margin-top: auto; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--rx); padding: 12px; display: flex; flex-direction: column; gap: 10px; color: var(--c-muted); font-size: 12px; }
+.pd-as .help .pd-b { align-self: stretch; justify-content: center; }
+
+/* 正在檢查 */
+.pd-busy { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--c-muted); }
+.spin { width: 28px; height: 28px; border: 3px solid var(--c-press); border-top-color: var(--c-acc); border-radius: 50%; animation: pdspin .8s linear infinite; }
+@keyframes pdspin { to { transform: rotate(360deg); } }
+
+/* 底部灰色列和按鈕 */
+.pd-band { flex: none; height: 64px; background: var(--c-band); border-top: 1px solid var(--c-border); display: flex; align-items: center; gap: 8px; padding: 0 22px; }
+.pd-band .sp { flex: 1; }
+.pd-band .cnt { margin-right: 8px; }
+.pd-b { height: var(--bh); padding: 0 18px !important; min-width: 84px; border-radius: var(--rb); background: var(--c-field) !important; color: var(--c-ink) !important; white-space: nowrap; display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; transition: background-color .12s; }
+.pd-b:hover { background: var(--c-press) !important; }
+.pd-b:active { background: var(--c-press2) !important; }
+.pd-b.pri { background: var(--c-acc) !important; color: var(--c-accInk) !important; }
+.pd-b.pri:hover { background: var(--c-accH) !important; }
+.pd-b.pri:active { background: var(--c-accP) !important; }
+.pd-b.dng { background: var(--c-danger) !important; color: #fff !important; }
+.pd-b.dng:hover { background: var(--c-dangerH) !important; }
+.pd-b.dng:active { background: var(--c-dangerP) !important; }
+.pd-b:disabled, .pd-b.pri:disabled, .pd-b.dng:disabled { background: var(--c-field) !important; color: var(--c-dots) !important; cursor: default; }
+.pd-b.def { box-shadow: inset 0 0 0 2px var(--c-acc); }
+.pd-b.link { background: none !important; min-width: 0; padding: 0 4px !important; height: 28px; color: var(--c-acc) !important; }
+.pd-b.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pd-b.link:disabled { background: none !important; }
+.pd-b.full { width: 100%; height: 42px; font-weight: 600; }
+.pd-stack { flex: none; padding: 0 22px 14px; display: flex; flex-direction: column; gap: 6px; }
+.pd-stack .links { display: flex; justify-content: center; align-items: center; gap: 10px; }
+.pd-stack .links i { width: 1px; height: 12px; background: var(--c-border); }
+
+/* 確認視窗 */
+.pd.dlg { height: auto; }
+.pd-dh { display: flex; gap: 14px; align-items: flex-start; padding: 22px 60px 22px 22px; }
+.pd-dh b { font-size: 16px; font-weight: 700; color: var(--c-strong); display: block; margin-top: 8px; }
+.pd-dh p, .pd-dc p { margin: 6px 0 0; color: var(--c-ink); }
+.pd-dc { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 32px 8px; }
+.pd-dc b { font-size: 16px; font-weight: 700; color: var(--c-strong); margin-top: 14px; }
+.pd-db { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 18px 22px 22px; }
+.pd-db.one { grid-template-columns: 1fr; }
+
+/* 緊湊 */
+.pd.dense { font-size: 12px; --bh: 30px; }
+.pd.dense .pd-hd { min-height: 50px; padding-top: 12px; padding-bottom: 8px; }
+.pd.dense .pd-t b { font-size: 14px; }
+.pd.dense .pd-tbl td { height: 30px; }
+.pd.dense .pd-tbl th { height: 28px; font-size: 11.5px; }
+.pd.dense .pd-x { width: 28px; height: 28px; top: 11px; right: 12px; }
+.pd.dense .pd-band { height: 52px; gap: 6px; }
+.pd.dense .pd-b { padding: 0 14px !important; min-width: 70px; }
+.pd.dense .pd-det { padding: 7px 12px; }
+.pd.dense .pd-det .it { line-height: 1.6; }
+
+/* Windows 11 原生樣式 */
+.pd.native { font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft JhengHei UI", sans-serif; background: #F3F3F3; }
+.pd.native .pd-hd { padding-right: 22px; min-height: 52px; }
+.pd.native .pd-hd .pd-t b { font-size: 18px; font-weight: 600; }
+.pd.native .pd-band { background: #F3F3F3; border-top: 1px solid #E5E5E5; height: 68px; }
+.pd.native .pd-body .pd-box { background: #FFFFFF; }
+.pd.native .pd-tbl th { background: #FFFFFF; }
+.pd.native .pd-det { background: #FFFFFF; border: 1px solid #E5E5E5; }
+.pd.native .pd-b { background: #FBFBFB !important; border: 1px solid #E5E5E5 !important; border-bottom-color: #CCCCCC !important; height: 32px; min-width: 96px; padding: 0 14px !important; }
+.pd.native .pd-b:hover { background: #F6F6F6 !important; }
+.pd.native .pd-b.pri { background: var(--c-acc) !important; color: #FFFFFF !important; border-color: #0067C0 !important; border-bottom-color: #003E73 !important; }
+.pd.native .pd-b.pri:hover { background: var(--c-accH) !important; }
+.pd.native .pd-b.pri:active { background: var(--c-accP) !important; }
+.pd.native .pd-b:disabled, .pd.native .pd-b.pri:disabled { border-color: #E5E5E5 !important; background: #F5F5F5 !important; color: #A0A0A0 !important; }
+.pd.native .pd-cb { border-radius: 4px; }
+.pd.native.dlg { background: #FFFFFF; }
+.pd.native.dlg .pd-dh { padding-right: 22px; }
+.pd.native.dlg .pd-band { background: #F3F3F3; }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>代理刪除：視窗樣式 20 種</h1>
+      <p class="lead">參考 FrameCam（<code>F:\CodingTest\oCam</code>）對話框的做法：沒有標題列、圓角、粗體標題、右上角圓形關閉鈕、底部灰色按鈕列、圓角勾選框。每一組都能切換到其他狀態，看同一套樣式用在確認視窗和「已加入右鍵選單」時長什麼樣子。視窗以 100% 縮放的實際大小顯示。這是設計稿，還沒有改到程式裡，按鈕按下去只會模擬畫面變化。</p>
+    </div>
+    <div class="views">
+      <button data-view="one" class="on">單組預覽</button>
+      <button data-view="all">20 組總覽</button>
+    </div>
+  </header>
+
+  <section id="one">
+    <div class="vhead"><span class="num" id="vNum"></span><b id="vName"></b><span class="size" id="vSize"></span></div>
+    <p class="vdesc" id="vDesc"></p>
+    <div class="states" id="states"></div>
+    <div class="stage" id="stage"></div>
+    <div class="nav">
+      <button class="pill" id="prev">‹ 上一組</button>
+      <select id="sel" aria-label="選擇方案"></select>
+      <button class="pill" id="next">下一組 ›</button>
+      <span class="hint">鍵盤左右鍵也能切換</span>
+      <span class="sp"></span>
+      <button class="pill pick" id="pick">選這組</button>
+    </div>
+    <div class="grid20" id="grid20"></div>
+  </section>
+
+  <section id="all" hidden>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <div class="picked-bar">
+    <span>你選的：</span><span class="list" id="pickedList">還沒選</span>
+    <button class="pill" id="clearPick">清除</button>
+    <span class="note">可以選好幾組，最後跟我說編號就好；也可以混搭，例如「02 的清單＋06 的紅色主按鈕」。選擇會記在這台電腦的瀏覽器裡。</span>
+  </div>
+</main>
+
+<script>
+/* ---------- 假資料：跟程式實際會顯示的文字一致 ---------- */
+const SHARE = '程序無法存取檔案，因為檔案正由另一個程序使用。（代碼 0x20）';
+const DENIED = '存取被拒。（代碼 0x5）';
+const T = [
+  { path: 'D:\\work\\report.xlsx', name: 'report.xlsx', dir: 'D:\\work', kind: 'file' },
+  { path: 'D:\\work\\assets', name: 'assets', dir: 'D:\\work', kind: 'folder' },
+];
+const P = [
+  { id: 1, name: 'Microsoft Excel', pid: 12345, path: 'C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE', held: 'D:\\work\\report.xlsx', t: 0, ok: true, ic: { t: 'X', bg: '#107C41' } },
+  { id: 2, name: '檔案總管', pid: 4567, path: 'C:\\Windows\\explorer.exe', held: 'D:\\work\\assets', t: 1, ok: true, ic: { g: 'folder', bg: '#E8A317' } },
+  { id: 3, name: 'Windows 命令處理程式', pid: 8812, path: 'C:\\Windows\\System32\\cmd.exe', held: 'D:\\work\\assets', t: 1, ok: true, ic: { t: '>_', bg: '#1F2937' } },
+  { id: 4, name: 'VLC media player', pid: 20476, path: 'C:\\Program Files\\VideoLAN\\VLC\\vlc.exe', held: 'D:\\work\\assets\\intro.mp4 等 3 個', t: 1, ok: true, ic: { t: 'V', bg: '#F97316' } },
+  { id: 5, name: 'Windows Search', pid: 3120, path: 'C:\\Windows\\System32\\SearchIndexer.exe', held: 'D:\\work\\assets\\notes.docx', t: 1, ok: false, reason: '這是 Windows 服務，無法結束', ic: { g: 'search', bg: '#475569' } },
+  { id: 6, name: 'System', pid: 4, path: '', held: 'D:\\work\\assets\\cache.db', t: 1, ok: false, reason: '系統核心，無法結束', ic: { t: 'S', bg: '#64748B' } },
+];
+const ALLOWED = P.filter(p => p.ok).map(p => p.id);
+
+/* ---------- 配色 ---------- */
+const FRAME = { stage: '#E9EDF2' };
+const PAL = {
+  frame: FRAME,
+  teal: { acc: '#0D9488', accH: '#0B7F75', accP: '#096B63', accSoft: '#F0FDFA', stage: '#E6EEED' },
+  indigo: { acc: '#4F46E5', accH: '#4338CA', accP: '#3730A3', accSoft: '#EEF2FF', stage: '#EAEBF3' },
+  warm: { band: '#FAF8F5', border: '#E7E2DA', line: '#F1EDE7', ink: '#44403C', strong: '#1C1917', muted: '#78716C', dots: '#A8A29E', field: '#F5F2EE', press: '#EAE5DE', press2: '#D6D0C7', hover: '#FCFBF9', acc: '#C2410C', accH: '#A8380A', accP: '#8F3008', accSoft: '#FFF4EC', stage: '#ECE7E0' },
+  mono: { band: '#FAFAFA', border: '#D4D4D8', line: '#E4E4E7', ink: '#27272A', strong: '#09090B', muted: '#71717A', dots: '#A1A1AA', field: '#F4F4F5', press: '#E4E4E7', press2: '#D4D4D8', hover: '#FAFAFA', acc: '#18181B', accH: '#3F3F46', accP: '#52525B', accSoft: '#F4F4F5', warnBg: '#FAFAFA', warnBd: '#D4D4D8', warnInk: '#27272A', stage: '#E4E4E7' },
+  dark: { surface: '#1C222D', band: '#171C25', border: '#2C3442', line: '#252C38', ink: '#CBD5E1', strong: '#F1F5F9', muted: '#8B97AA', dots: '#5B6678', field: '#262D3A', press: '#30394A', press2: '#3A4457', hover: '#212835', acc: '#3B82F6', accH: '#2F74E6', accP: '#2563D0', accSoft: '#1D2A45', danger: '#EF4444', dangerH: '#DC2626', dangerP: '#B91C1C', warnBg: '#2D2516', warnBd: '#5A4520', warnInk: '#F5C451', ok: '#4ADE80', okSoft: '#183324', stage: '#0B0F16' },
+  win11: { band: '#F3F3F3', border: '#E5E5E5', line: '#EDEDED', ink: '#1F1F1F', strong: '#000000', muted: '#5F5F5F', dots: '#A0A0A0', field: '#FBFBFB', press: '#F0F0F0', press2: '#E5E5E5', hover: '#F7F7F7', acc: '#005FB8', accH: '#196EBF', accP: '#3D80C6', accSoft: '#EAF3FB', stage: '#D7DFEA' },
+};
+
+/* ---------- 20 組方案 ---------- */
+const DEF = { pal: 'frame', layout: 'stack', head: 'plain', list: 'table', det: 'panel', btn: 'split', primary: 'acc', confirm: 'left', chrome: 'frame', w: 820, h: 520, dense: false };
+const V = [
+  { name: '跟 FrameCam 一樣', desc: '沿用 FrameCam 設定視窗的做法：程式清單是表格，放在圓角框裡；刪不掉的項目列在下方灰框；按鈕放在底部灰色列，主按鈕藍色。' },
+  { name: '每個程式分兩行', list: 'rows', desc: '第一行是程式名稱和 PID，第二行是程式路徑，右邊寫它佔住哪個檔案。路徑不用擠在一欄裡，比較好讀。' },
+  { name: '程式用卡片排', list: 'cards', head: 'icon', confirm: 'center', desc: '每個程式一張卡片，兩張一排，勾選的卡片變淺藍。標題改成「有 2 個項目刪不掉」，前面加警示圖示。' },
+  { name: '依刪不掉的項目分組', list: 'grouped', det: 'none', desc: '先列刪不掉的檔案或資料夾，佔住它的程式放在底下。看得出每個項目是被哪些程式佔住，不用另外列刪不掉的項目。' },
+  { name: '左邊項目、右邊程式', layout: 'split', det: 'none', w: 900, desc: '左欄是刪不掉的項目，點一個，右欄只顯示佔住它的程式。項目多的時候比較清楚，視窗寬一點。' },
+  { name: '主按鈕用紅色', primary: 'danger', desc: '版面同 01，「結束勾選的程式並刪除」改成紅色，提醒按下去會結束程式、刪掉檔案。確認視窗的「強制結束」也是紅色。' },
+  { name: '標題旁加警示圖示', list: 'rows', head: 'icon', det: 'callout', confirm: 'center', desc: '標題前面放黃色警示圖示，刪不掉的項目改用黃色提醒框。確認視窗改成置中排列，兩個按鈕一樣寬。' },
+  { name: '標題下方列出數量', head: 'stats', h: 560, desc: '標題下面三格數字：幾個項目刪不掉、幾個程式在使用、勾選了幾個。勾選時數字會跟著變。' },
+  { name: '用項目標籤篩選', list: 'rows', head: 'chips', desc: '清單上方一排標籤，每個刪不掉的項目一個；點標籤只看佔住那個項目的程式，點「全部」回到完整清單。' },
+  { name: '分成兩個分頁', layout: 'tabs', list: 'rows', det: 'none', desc: '用切換鈕分成「佔用的程式」和「刪不掉的項目」兩頁，切換鈕的樣子跟 FrameCam 每秒格數的 30／60 一樣。' },
+  { name: '緊湊表格', dense: true, w: 780, h: 440, btn: 'right', desc: '列高、字和按鈕都縮小，視窗比較小，一次看得到比較多程式。按鈕全部靠右，左邊顯示勾選了幾個。' },
+  { name: '深色', pal: 'dark', list: 'rows', desc: '深色底，清單用 02 的兩行排法，主按鈕藍色。' },
+  { name: '深色加紅色主按鈕', pal: 'dark', list: 'grouped', det: 'none', primary: 'danger', head: 'icon', confirm: 'center', desc: '深色底，依項目分組（同 04），標題加警示圖示，主按鈕紅色。' },
+  { name: '暖色系', pal: 'warm', desc: '灰色換成偏暖的米灰，主按鈕橘色，版面同 01。' },
+  { name: '青綠色', pal: 'teal', list: 'cards', det: 'callout', confirm: 'center', desc: '主色換成青綠，清單用卡片（同 03），刪不掉的項目用黃色提醒框。' },
+  { name: '靛紫色', pal: 'indigo', list: 'rows', head: 'icon', confirm: 'center', desc: 'FrameCam 早期設計稿用的紫色。清單分兩行，標題加警示圖示。' },
+  { name: '黑白細線', pal: 'mono', btn: 'right', rx: 6, rb: 6, desc: '只用黑白灰，圓角改小，主按鈕黑色，按鈕全部靠右。' },
+  { name: '右側說明欄', layout: 'aside', list: 'rows', det: 'none', w: 940, desc: '右邊多一欄，放刪不掉的項目和「以系統管理員身分重新檢查」的說明；左邊只放程式清單。' },
+  { name: '按鈕放在清單正下方', list: 'rows', btn: 'stack', h: 560, desc: '不用底部灰色列。主按鈕放在清單下面、跟視窗一樣寬，其他動作改成文字連結。' },
+  { name: 'Windows 11 原生樣式', pal: 'win11', chrome: 'native', btn: 'right', rx: 6, rb: 4, desc: '保留 Windows 的標題列和最小化、關閉鈕，按鈕是 Windows 11 的方角樣式。跟 FrameCam 差最多，放著對照用。' },
+].map((v, i) => ({ ...DEF, ...v, id: String(i + 1).padStart(2, '0') }));
+
+/* ---------- 小工具 ---------- */
+const ICONS = {
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  warn: '<path d="M12 3.5 2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.5v.01"/>',
+  shield: '<path d="M12 3l7 3v5.5c0 4.3-2.9 7.9-7 9.5-4.1-1.6-7-5.2-7-9.5V6l7-3z"/>',
+  refresh: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.5V9h-4.5"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+  ban: '<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
+  min: '<path d="M6 12h12"/>',
+  max: '<rect x="6" y="6" width="12" height="12" rx="1.5"/>',
+  app: '<path d="M4 7h16"/><path d="M10 7V4h4v3"/><path d="M6 7v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"/><path d="M10 11v6M14 11v6"/>',
+};
+const ico = (n, s = 16, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const base = p => p.split('\\').pop();
+const short = held => { const [p, more] = held.split(' 等 '); return base(p) + (more ? ' 等 ' + more : ''); };
+const kindIco = t => T[t].kind === 'file' ? 'file' : 'folder';
+const heldIco = p => p.held === T[p.t].path ? kindIco(p.t) : 'file';
+const tile = p => `<span class="pd-ic" style="background:${p.ic.bg}">${p.ic.g ? ico(p.ic.g, 15, 2.2) : esc(p.ic.t)}</span>`;
+const pathText = p => p.path || '沒有程式路徑';
+
+function vars(v) {
+  const pal = { ...FRAME, ...PAL[v.pal] };
+  let s = Object.entries(pal).filter(([k]) => k !== 'stage').map(([k, c]) => `--c-${k}:${c}`).join(';');
+  if (v.rx) s += `;--rx:${v.rx}px`;
+  if (v.rb) s += `;--rb:${v.rb}px`;
+  return s;
+}
+
+/* ---------- 主視窗 ---------- */
+function cb(p, st) {
+  return p.ok
+    ? `<button class="pd-cb ${st.checked.has(p.id) ? 'on' : ''}" data-a="cb" data-id="${p.id}" aria-label="勾選 ${esc(p.name)}">${ico('check', 12, 3)}</button>`
+    : `<span class="pd-cb off" title="${esc(p.reason)}"></span>`;
+}
+const rowAttr = p => p.ok ? `data-a="cb" data-id="${p.id}"` : '';
+const rowCls = (p, st) => (p.ok ? '' : 'dis') + (p.ok && st.checked.has(p.id) ? ' sel' : '');
+
+function tableList(v, st, ps) {
+  const rows = ps.map(p => `<tr class="${rowCls(p, st)}" ${rowAttr(p)}>
+      <td class="c">${cb(p, st)}</td>
+      <td class="nm" title="${esc(p.name)}">${esc(p.name)}</td>
+      <td class="num">${p.pid}</td>
+      <td title="${esc(p.path)}">${esc(p.path)}</td>
+      <td title="${esc(p.held)}">${esc(p.held)}</td>
+      <td class="rs" title="${esc(p.reason || '')}">${esc(p.reason || '')}</td></tr>`).join('');
+  return `<div class="pd-box"><table class="pd-tbl"><colgroup><col style="width:40px"><col style="width:150px"><col style="width:62px"><col><col style="width:170px"><col style="width:170px"></colgroup>
+    <thead><tr><th></th><th>程式名稱</th><th>PID</th><th>程式路徑</th><th>佔住的項目</th><th>說明</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function rowItem(p, st, sub = false) {
+  return `<div class="pd-r ${rowCls(p, st)}" ${rowAttr(p)}>
+    ${cb(p, st)}${tile(p)}
+    <div class="m"><div class="nm">${esc(p.name)}<span class="pid">PID ${p.pid}</span></div><div class="meta" title="${esc(p.path)}">${esc(pathText(p))}</div></div>
+    <div class="rt">${sub && p.held === T[p.t].path ? '' : `<span class="held" title="${esc(p.held)}">${ico(heldIco(p), 13)}<span>${esc(short(p.held))}</span></span>`}${p.ok ? '' : `<span class="tag">${ico('ban', 11)}${esc(p.reason)}</span>`}</div>
+  </div>`;
+}
+const rowsList = (v, st, ps) => `<div class="pd-box">${ps.map(p => rowItem(p, st)).join('')}</div>`;
+
+function cardsList(v, st, ps) {
+  return `<div class="pd-cards">${ps.map(p => `<div class="pd-card ${rowCls(p, st)}" ${rowAttr(p)}>
+      <div class="top">${cb(p, st)}${tile(p)}<div class="m"><div class="nm">${esc(p.name)}</div><div class="meta">PID ${p.pid}</div></div></div>
+      <div class="meta" title="${esc(p.path)}">${esc(pathText(p))}</div>
+      <div class="foot"><span class="held" title="${esc(p.held)}">${ico(heldIco(p), 13)}<span>${esc(short(p.held))}</span></span>${p.ok ? '' : `<span class="tag">${ico('ban', 11)}${esc(p.reason)}</span>`}</div>
+    </div>`).join('')}</div>`;
+}
+
+function groupedList(v, st, ps) {
+  return `<div class="pd-box pd-grp">${T.map((t, i) => {
+    const mine = ps.filter(p => p.t === i);
+    return `<div class="gh"><span class="gi">${ico(kindIco(i), 15)}</span><div class="m"><div class="nm">${esc(t.path)}</div><div class="meta">${esc(SHARE)}</div></div><span class="cnt">${mine.length} 個程式在使用</span></div>
+      ${mine.map(p => rowItem(p, st, true)).join('')}`;
+  }).join('')}</div>`;
+}
+
+function listOf(v, st, ps) {
+  return { table: tableList, rows: rowsList, cards: cardsList, grouped: groupedList }[v.list](v, st, ps);
+}
+
+function details(v) {
+  const warn = v.det === 'callout';
+  return `<div class="pd-det ${warn ? 'warn' : ''}"><div class="cap">${warn ? ico('warn', 14) : ''}刪不掉的項目</div>
+    ${T.map((t, i) => `<div class="it">${ico(kindIco(i), 14)}<span class="p">${esc(t.path)}</span><span class="e" title="${esc(SHARE)}">${esc(SHARE)}</span></div>`).join('')}</div>`;
+}
+
+function noneBody(v) {
+  return `<div class="pd-box">${T.map((t, i) => `<div class="pd-r"><span class="gi">${ico(kindIco(i), 15)}</span>
+      <div class="m"><div class="nm">${esc(t.path)}</div><div class="meta">${esc(DENIED)}</div><div class="meta q">沒有查到佔用它的程式。</div></div></div>`).join('')}</div>
+    <div class="pd-call">${ico('shield', 16)}<span>可能是權限較高的程式或系統服務佔住，可以用系統管理員身分重新檢查。</span></div>`;
+}
+
+function header(v, st) {
+  const m = st.mode, admin = m === 'admin';
+  const adm = admin ? `<span class="adm">${ico('shield', 11, 2.4)}系統管理員</span>` : '';
+  const native = v.chrome === 'native';
+  if (v.head === 'icon' || native) {
+    const sub = m === 'none' ? '沒有查到使用它們的程式。'
+      : m === 'busy' ? (st.busyText || '正在檢查…')
+      : admin ? '勾選要結束的程式，結束後回到原視窗刪除。'
+      : native ? '下列程式正在使用它們。' : '勾選要結束的程式，結束後就會刪除。';
+    const title = native ? '有 2 個項目無法刪除' : '有 2 個項目刪不掉';
+    return `<div class="pd-hd">${native ? '' : `<span class="bdg">${ico('warn', 20)}</span>`}<div class="pd-t"><b>${title}</b>${adm}<span class="sub">${sub}</span></div></div>`;
+  }
+  const sub = m === 'none' ? '有 2 個項目無法刪除。' : '有 2 個項目無法刪除，下列程式正在使用它們。';
+  return `<div class="pd-hd"><div class="pd-t"><b>${admin ? '代理刪除（系統管理員）' : '代理刪除'}</b>${adm}<span class="sub">${sub}</span></div></div>`;
+}
+
+function extras(v, st) {
+  if (st.mode === 'none' || st.mode === 'busy') return '';
+  if (v.head === 'stats') {
+    return `<div class="pd-stats"><div><b>2</b><span>個項目刪不掉</span></div><div><b>${P.length}</b><span>個程式在使用</span></div><div class="a"><b>${st.checked.size}</b><span>個已勾選，會被結束</span></div></div>`;
+  }
+  if (v.head === 'chips') {
+    const n = i => P.filter(p => p.t === i).length;
+    return `<div class="pd-chips"><button class="chip ${st.filter < 0 ? 'on' : ''}" data-a="chip" data-t="-1">全部<span class="n">${P.length}</span></button>
+      ${T.map((t, i) => `<button class="chip ${st.filter === i ? 'on' : ''}" data-a="chip" data-t="${i}">${ico(kindIco(i), 13)}${esc(t.name)}<span class="n">${n(i)}</span></button>`).join('')}</div>`;
+  }
+  return '';
+}
+
+function body(v, st) {
+  const m = st.mode;
+  if (m === 'busy') return `<div class="pd-body"><div class="pd-busy"><span class="spin"></span><span>${esc(st.busyText || '正在檢查…')}</span></div></div>`;
+  if (m === 'none') return `<div class="pd-body">${noneBody(v)}</div>`;
+
+  if (v.layout === 'split') {
+    const sel = st.sel;
+    return `<div class="pd-body"><div class="pd-split">
+      <div class="pd-tl"><div class="cap">刪不掉的項目</div>${T.map((t, i) => `<button class="ti ${sel === i ? 'on' : ''}" data-a="ti" data-t="${i}"><span class="gi">${ico(kindIco(i), 15)}</span><span class="m"><span class="nm">${esc(t.name)}</span><span class="meta">${esc(t.dir)}</span></span><span class="cnt">${P.filter(p => p.t === i).length}</span></button>`).join('')}</div>
+      <div class="pd-sr"><div class="err">${ico('info', 14)}<span>${esc(T[sel].path)}：${esc(SHARE)}</span></div>${rowsList(v, st, P.filter(p => p.t === sel))}</div>
+    </div></div>`;
+  }
+  if (v.layout === 'tabs') {
+    const tab = st.tab;
+    const seg = `<div class="pd-seg"><button class="seg ${tab === 0 ? 'on' : ''}" data-a="seg" data-i="0">佔用的程式<span class="n">${P.length}</span></button><button class="seg ${tab === 1 ? 'on' : ''}" data-a="seg" data-i="1">刪不掉的項目<span class="n">${T.length}</span></button></div>`;
+    const content = tab === 0 ? rowsList(v, st, P)
+      : `<div class="pd-box">${T.map((t, i) => `<div class="pd-r"><span class="gi">${ico(kindIco(i), 15)}</span><div class="m"><div class="nm">${esc(t.path)}</div><div class="meta">${esc(SHARE)}</div></div><span class="cnt">${P.filter(p => p.t === i).length} 個程式在使用</span></div>`).join('')}</div>`;
+    return `<div class="pd-body">${seg}${content}</div>`;
+  }
+  if (v.layout === 'aside') {
+    const help = st.mode === 'admin' ? '' : `<div class="help"><span>清單裡沒有的程式，可能是權限較高的程式或系統服務，要用系統管理員身分才查得到。</span><button class="pd-b" data-a="elevate">${ico('shield', 15)}以系統管理員身分重新檢查</button></div>`;
+    return `<div class="pd-body row"><div class="pd-main">${rowsList(v, st, P)}</div>
+      <aside class="pd-as"><div class="cap">刪不掉的項目</div>${T.map((t, i) => `<div class="tg"><span class="gi">${ico(kindIco(i), 15)}</span><div class="m"><div class="nm">${esc(t.name)}</div><div class="meta">${esc(t.dir)}</div><div class="meta">${esc(SHARE)}</div></div></div>`).join('')}${help}</aside></div>`;
+  }
+  const ps = v.head === 'chips' && st.filter >= 0 ? P.filter(p => p.t === st.filter) : P;
+  return `<div class="pd-body">${extras(v, st)}${listOf(v, st, ps)}${v.det === 'none' ? '' : details(v)}</div>`;
+}
+
+function btn(a, txt, cls = '', icon = '', disabled = false) {
+  return `<button class="pd-b ${cls}" data-a="${a}" ${disabled ? 'disabled' : ''}>${icon ? ico(icon, 15) : ''}${txt}</button>`;
+}
+
+function band(v, st) {
+  const m = st.mode, busy = m === 'busy', admin = m === 'admin';
+  const pri = btn('end', admin ? '結束勾選的程式，然後回到原視窗刪除' : '結束勾選的程式並刪除',
+    v.primary === 'danger' ? 'dng' : 'pri', '', busy || m === 'none' || st.checked.size === 0);
+  const re = btn('recheck', '重新檢查', '', 'refresh', busy);
+  const el = admin ? '' : btn('elevate', '以系統管理員身分重新檢查', '', 'shield', busy);
+  const ca = btn('cancel', '取消', '', '', busy);
+  if (v.btn === 'stack') {
+    const link = (a, t) => btn(a, t, 'link', '', busy);
+    return `<div class="pd-stack">${pri.replace('pd-b ', 'pd-b full ')}<div class="links">${link('recheck', '重新檢查')}<i></i>${admin ? '' : link('elevate', '以系統管理員身分重新檢查') + '<i></i>'}${link('cancel', '取消')}</div></div>`;
+  }
+  if (v.btn === 'right') {
+    const count = m === 'none' || busy ? '' : `<span class="cnt">已勾選 ${st.checked.size} 個程式</span>`;
+    return `<div class="pd-band">${count}<span class="sp"></span>${el}${re}${ca}${pri}</div>`;
+  }
+  if (v.layout === 'aside' && m !== 'none') return `<div class="pd-band">${re}<span class="sp"></span>${ca}${pri}</div>`;
+  return `<div class="pd-band">${re}${el}<span class="sp"></span>${ca}${pri}</div>`;
+}
+
+function titlebar(v, text, full = true) {
+  return `<div class="pd-tb">${ico('app', 16, 1.8)}<span>${text}</span><span class="sp"></span>${full ? `<button data-a="none" aria-label="最小化">${ico('min', 14, 1.3)}</button><button data-a="none" aria-label="最大化">${ico('max', 12, 1.3)}</button>` : ''}<button class="cl" data-a="close" aria-label="關閉">${ico('x', 14, 1.3)}</button></div>`;
+}
+const closeX = () => `<button class="pd-x" data-a="close" aria-label="關閉">${ico('x', 14, 2.2)}</button>`;
+
+function win(v, st) {
+  const native = v.chrome === 'native';
+  const cls = ['pd', native ? 'native' : '', v.dense ? 'dense' : ''].join(' ');
+  const title = st.mode === 'admin' ? '代理刪除（系統管理員）' : '代理刪除';
+  return `<div class="${cls}" style="${vars(v)};--w:${v.w}px;--h:${v.h}px">${native ? titlebar(v, title) : ''}${header(v, st)}${body(v, st)}${band(v, st)}${native ? '' : closeX()}</div>`;
+}
+
+/* ---------- 確認視窗、訊息視窗 ---------- */
+const DLG = {
+  kill: { badge: 'warn', h: 'Microsoft Excel 還在執行', p: '要強制結束嗎？沒存檔的內容會不見。', no: '略過', yes: '強制結束' },
+  explorer: { badge: 'warn', h: '要結束檔案總管嗎？', p: '所有檔案總管視窗都會關閉，工作列會消失幾秒，刪除完成後會自動重新開啟。', no: '略過', yes: '結束檔案總管' },
+  install: { badge: 'ok', h: '已加入右鍵選單', p: '在檔案或資料夾上按右鍵，就能選「代理刪除」。Windows 11 要先選「顯示其他選項」。', ok: '確定' },
+};
+
+function dlg(v, kind) {
+  const d = DLG[kind];
+  const native = v.chrome === 'native';
+  const yesCls = kind === 'install' ? 'pri' : v.primary === 'danger' ? 'dng' : 'pri';
+  const buttons = d.ok ? btn('ok', d.ok, 'pri def')
+    : btn('skip', d.no, 'def') + btn('force', d.yes, yesCls);
+  const badge = `<span class="bdg ${d.badge === 'ok' ? 'ok' : ''} ${v.confirm === 'center' ? 'big' : ''}">${ico(d.badge === 'ok' ? 'check' : 'warn', v.confirm === 'center' ? 26 : 20, d.badge === 'ok' ? 2.6 : 2)}</span>`;
+  const cls = ['pd', 'dlg', native ? 'native' : '', v.dense ? 'dense' : ''].join(' ');
+  const style = `${vars(v)};--w:${v.confirm === 'center' ? 380 : 440}px`;
+  if (v.confirm === 'center' && !native) {
+    return `<div class="${cls}" style="${style}">${closeX()}<div class="pd-dc">${badge}<b>${d.h}</b><p>${d.p}</p></div><div class="pd-db ${d.ok ? 'one' : ''}">${buttons}</div></div>`;
+  }
+  return `<div class="${cls}" style="${style}">${native ? titlebar(v, '代理刪除', false) : ''}<div class="pd-dh">${badge}<div><b>${d.h}</b><p>${d.p}</p></div></div><div class="pd-band"><span class="sp"></span>${buttons}</div>${native ? '' : closeX()}</div>`;
+}
+
+/* ---------- 頁面狀態 ---------- */
+const STATES = [
+  ['locked', '有程式佔用'],
+  ['none', '查不到程式'],
+  ['busy', '正在檢查'],
+  ['confirm', '確認強制結束'],
+  ['explorer', '確認結束檔案總管'],
+  ['admin', '系統管理員身分'],
+  ['install', '已加入右鍵選單'],
+];
+const fresh = () => ({ mode: 'locked', checked: new Set(ALLOWED), filter: -1, sel: 1, tab: 0, queue: [], busyText: '' });
+const S = { v: 0, view: 'one', ...fresh() };
+let timer = 0;
+
+function load() { try { return JSON.parse(localStorage.getItem('pd-ui-picked') || '[]'); } catch { return []; } }
+let picked = load();
+function savePicked() { try { localStorage.setItem('pd-ui-picked', JSON.stringify(picked)); } catch { } }
+
+const $ = id => document.getElementById(id);
+
+function renderStage() {
+  const v = V[S.v], m = S.mode;
+  const stage = $('stage');
+  stage.style.background = { ...FRAME, ...PAL[v.pal] }.stage;
+  if (m === 'closed' || m === 'done') {
+    const txt = m === 'done' ? '（模擬）勾選的程式已結束，項目已放進資源回收筒，視窗自動關閉。' : '（模擬）視窗已關閉，什麼都沒刪。';
+    stage.innerHTML = `<div class="gone" style="color:${v.pal === 'dark' ? '#8B97AA' : '#64748B'}">${txt}<br><button class="pill" data-a="reopen">重新開啟</button></div>`;
+    return;
+  }
+  if (m === 'install') { stage.innerHTML = `<div class="stage-in">${dlg(v, 'install')}</div>`; return; }
+  const modal = m === 'confirm' || m === 'explorer';
+  const st = modal ? { ...S, mode: 'busy', busyText: '正在結束程式並刪除…' } : S;
+  stage.innerHTML = `<div class="stage-in">${win(v, st)}${modal ? `<div class="over">${dlg(v, m === 'confirm' ? 'kill' : 'explorer')}</div>` : ''}</div>`;
+}
+
+function render() {
+  const v = V[S.v];
+  $('vNum').textContent = v.id;
+  $('vName').textContent = v.name;
+  $('vDesc').textContent = v.desc;
+  $('vSize').textContent = `主視窗 ${v.w} × ${v.h} px`;
+  $('states').innerHTML = `<span class="lbl">看這個狀態：</span>` + STATES.map(([k, t]) => `<button class="pill ${S.mode === k ? 'on' : ''}" data-s="${k}">${t}</button>`).join('');
+  $('sel').value = String(S.v);
+  $('pick').classList.toggle('on', picked.includes(v.id));
+  $('pick').textContent = picked.includes(v.id) ? '已選這組（再按取消）' : '選這組';
+  [...$('grid20').children].forEach((b, i) => { b.classList.toggle('on', i === S.v); b.classList.toggle('picked', picked.includes(V[i].id)); });
+  [...$('gallery').children].forEach((c, i) => c.classList.toggle('picked', picked.includes(V[i].id)));
+  $('pickedList').textContent = picked.length ? [...picked].sort().join('、') : '還沒選';
+  renderStage();
+}
+
+function go(i) {
+  clearTimeout(timer);
+  S.v = (i + V.length) % V.length;
+  Object.assign(S, fresh());
+  try { history.replaceState(null, '', '?v=' + V[S.v].id); } catch { }
+  render();
+}
+
+function setMode(mode) {
+  clearTimeout(timer);
+  Object.assign(S, fresh(), { mode });
+  render();
+}
+
+function advance() {
+  const next = S.queue.shift();
+  if (!next) return;
+  if (next === 'busy') {
+    S.mode = 'busy';
+    renderStage();
+    timer = setTimeout(advance, 900);
+    return;
+  }
+  S.mode = next;
+  render();
+}
+
+function act(a, el) {
+  const v = V[S.v];
+  switch (a) {
+    case 'cb': {
+      const id = +el.dataset.id;
+      S.checked.has(id) ? S.checked.delete(id) : S.checked.add(id);
+      return render();
+    }
+    case 'chip': S.filter = +el.dataset.t; return render();
+    case 'seg': S.tab = +el.dataset.i; return render();
+    case 'ti': S.sel = +el.dataset.t; return render();
+    case 'end': {
+      if (!S.checked.size) return;
+      const q = [];
+      if (S.checked.has(1)) q.push('confirm');
+      if (S.checked.has(2)) q.push('explorer');
+      S.busyText = '正在結束程式並刪除…';
+      S.queue = [...q, 'busy', 'done'];
+      return advance();
+    }
+    case 'skip':
+    case 'force':
+      return advance();
+    case 'recheck':
+      S.busyText = '正在檢查…';
+      S.queue = ['busy', S.mode === 'admin' ? 'admin' : 'locked'];
+      return advance();
+    case 'elevate': return setMode('admin');
+    case 'cancel':
+    case 'close':
+    case 'ok':
+      clearTimeout(timer);
+      S.mode = 'closed';
+      return render();
+    case 'reopen': return setMode('locked');
+  }
+}
+
+/* ---------- 初始化 ---------- */
+$('sel').innerHTML = V.map((v, i) => `<option value="${i}">${v.id}　${v.name}</option>`).join('');
+$('grid20').innerHTML = V.map((v, i) => `<button data-i="${i}"><span class="n">${v.id}</span>${v.name}</button>`).join('');
+$('gallery').innerHTML = V.map((v, i) => {
+  const s = 312 / v.w;
+  return `<div class="card" role="button" tabindex="0" data-i="${i}"><div class="shot" style="background:${{ ...FRAME, ...PAL[v.pal] }.stage}"><div inert style="width:${v.w * s}px;height:${v.h * s}px"><div style="transform:scale(${s});transform-origin:0 0">${win(v, fresh())}</div></div></div>
+    <div class="cap"><b>${v.id}　${v.name}</b><span>${v.desc}</span></div></div>`;
+}).join('');
+
+$('stage').addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (el && !el.disabled) act(el.dataset.a, el);
+});
+$('states').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) setMode(b.dataset.s); });
+$('prev').onclick = () => go(S.v - 1);
+$('next').onclick = () => go(S.v + 1);
+$('sel').onchange = e => go(+e.target.value);
+$('grid20').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i); });
+function openCard(e) { const b = e.target.closest('[data-i]'); if (b) { showView('one'); go(+b.dataset.i); scrollTo(0, 0); } }
+$('gallery').addEventListener('click', openCard);
+$('gallery').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCard(e); } });
+$('pick').onclick = () => {
+  const id = V[S.v].id;
+  picked = picked.includes(id) ? picked.filter(x => x !== id) : [...picked, id];
+  savePicked();
+  render();
+};
+$('clearPick').onclick = () => { picked = []; savePicked(); render(); };
+
+function showView(view) {
+  S.view = view;
+  $('one').hidden = view !== 'one';
+  $('all').hidden = view !== 'all';
+  document.querySelectorAll('.views button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+}
+document.querySelector('.views').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) showView(b.dataset.view); });
+document.addEventListener('keydown', e => {
+  if (S.view !== 'one' || e.target.matches('input, select, textarea')) return;
+  if (e.key === 'ArrowLeft') go(S.v - 1);
+  if (e.key === 'ArrowRight') go(S.v + 1);
+});
+
+const q = new URLSearchParams(location.search).get('v');
+const start = V.findIndex(v => v.id === q);
+S.v = start >= 0 ? start : 0;
+render();
+</script>
+</body>
+</html>

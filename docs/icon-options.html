@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>代理刪除：右鍵選單圖示 30 款</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --surface: #F6F7F9;
+  --border: #E2E5EA;
+  --ink: #1B1F26;
+  --muted: #5F6774;
+  --faint: #8A919C;
+  --accent: #2456C4;
+  --hover: #F3F5F8;
+  --a: #2456C4;
+  --a-soft: #EAF0FC;
+  --b: #8A6326;
+  --b-soft: #F5EFE4;
+  --font: "IBM Plex Sans", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, "Noto Sans TC", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171B;
+    --surface: #1B1E23;
+    --border: #2B3038;
+    --ink: #E5E7EB;
+    --muted: #9AA1AC;
+    --faint: #737B87;
+    --accent: #86A8F7;
+    --hover: #1D2026;
+    --a: #86A8F7;
+    --a-soft: #1E2840;
+    --b: #D2A866;
+    --b-soft: #2E2618;
+  }
+}
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.85; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+code { font-family: var(--mono); font-size: .86em; background: var(--surface); border: 1px solid var(--border); padding: .05em .4em; border-radius: 4px; overflow-wrap: anywhere; }
+
+/* ---- 頁面樣式 ---- */
+main { max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 18px; font-weight: 600; margin: 36px 0 12px; }
+.lead { color: var(--muted); margin: 0 0 20px; }
+
+.preview { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); padding: 14px 0; display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.preview .pick { min-width: 200px; }
+.preview .pick b { font-size: 22px; font-weight: 600; display: block; line-height: 1.3; }
+.preview .pick span { color: var(--muted); font-size: 14px; }
+.menu { --tile: var(--m-bg); background: var(--m-bg); color: var(--m-ink); border: 1px solid var(--m-border); border-radius: 8px; padding: 4px; width: 230px; font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; font-size: 12px; line-height: 1; }
+.menu.light { --m-bg: #F9F9F9; --m-ink: #1A1A1A; --m-border: #DADADA; --m-hi: #EAEAEA; }
+.menu.dark  { --m-bg: #2C2C2C; --m-ink: #F2F2F2; --m-border: #3D3D3D; --m-hi: #3A3A3A; }
+.menu div { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 4px; height: 12px; }
+.menu div.hi { background: var(--m-hi); }
+.menu div i { width: 16px; height: 16px; display: inline-block; flex: none; }
+.menu hr { border: 0; border-top: 1px solid var(--m-border); margin: 3px 0; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; cursor: pointer; background: var(--bg); }
+.card:hover { background: var(--hover); }
+.card.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.card .head { display: flex; align-items: center; gap: 12px; }
+.card .num { font-family: var(--mono); font-size: 13px; color: var(--faint); }
+.card .name { font-weight: 600; font-size: 15px; line-height: 1.4; }
+.card .desc { color: var(--muted); font-size: 13px; line-height: 1.5; margin-top: 2px; }
+.big { width: 56px; height: 56px; flex: none; --tile: var(--bg); }
+.sizes { display: flex; gap: 6px; margin-top: 10px; }
+.tile { --tile: #F9F9F9; background: var(--tile); border-radius: 4px; padding: 6px; display: flex; align-items: flex-end; gap: 8px; }
+.tile.dark { --tile: #2C2C2C; }
+.tile svg { display: block; }
+.sizes small { display: block; font-family: var(--mono); font-size: 11px; color: var(--faint); margin-top: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>代理刪除：右鍵選單圖示 30 款</h1>
+  <p class="lead">點一張卡片，上方的右鍵選單會換成那個圖示。每張卡片下面是實際選單會用到的尺寸：16 px（100% 縮放）、20 px（125%）、24 px（150%）、32 px（200%），左邊淺色選單、右邊深色選單。注意：.ico 的顏色是固定的，Windows 不會在深色模式幫它換色，所以深灰色為主的款式在深色選單裡會看不太清楚。挑好告訴我編號，我再做成 .ico 放進 exe。</p>
+
+  <div class="preview">
+    <div class="pick"><b id="pickName">1. 紅桶＋鎖</b><span id="pickDesc"></span></div>
+    <div class="menu light" id="menuLight"></div>
+    <div class="menu dark" id="menuDark"></div>
+  </div>
+
+  <div id="groups"></div>
+</main>
+
+<script>
+const R = '#E5484D', D = '#3B4250', A = '#F59E0B', B = '#2F6FEB', G = '#1F9D63',
+      W = '#FFFFFF', DOC = '#7C8696', FOLD = '#C5CBD3', FOLDER = '#F2B33D', PINK = '#F8C9CB';
+const TILE = 'var(--tile)';
+
+/* ---- 共用圖形（32×32 格） ---- */
+const trash = (c, s = W) => `
+  <rect x="6" y="7" width="20" height="3" rx="1.2" fill="${c}"/>
+  <path d="M12.5 7V5.5A1.5 1.5 0 0 1 14 4h4a1.5 1.5 0 0 1 1.5 1.5V7" fill="none" stroke="${c}" stroke-width="2"/>
+  <path d="M8 11.5h16l-1.4 15a2.2 2.2 0 0 1-2.2 2h-8.8a2.2 2.2 0 0 1-2.2-2z" fill="${c}"/>
+  ${s ? `<path d="M13 15v9M16 15v9M19 15v9" stroke="${s}" stroke-width="1.7" stroke-linecap="round"/>` : ''}`;
+const trashLine = c => `<g fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M6 9h20"/><path d="M12.5 9V6a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 19.5 6v3"/>
+  <path d="M8.5 9l1.3 17.2a2 2 0 0 0 2 1.8h8.4a2 2 0 0 0 2-1.8L23.5 9"/><path d="M14 14v9M18 14v9"/></g>`;
+const shift = inner => `<g transform="translate(-3 -1)">${inner}</g>`;
+
+/* 鎖：自己的座標是 12×13，用 x、y、s 擺位置 */
+function lock(x, y, s, c, o = {}) {
+  const { open = false, hole = W, halo = TILE, cross = false, line = false } = o;
+  const sh = open ? 'M9.5 6V3.8a3.5 3.5 0 0 0-7 0' : 'M2.5 6V3.8a3.5 3.5 0 0 1 7 0V6';
+  const h = halo ? `<path d="${sh}" fill="none" stroke="${halo}" stroke-width="5.5" stroke-linecap="round"/>
+    <rect x="0" y="5.5" width="12" height="7.5" rx="1.8" fill="${halo}" stroke="${halo}" stroke-width="3.5"/>` : '';
+  const body = line
+    ? `<rect x="1" y="6.5" width="10" height="5.5" rx="1.2" fill="${halo || 'none'}" stroke="${c}" stroke-width="2"/>`
+    : `<rect x="0" y="5.5" width="12" height="7.5" rx="1.8" fill="${c}"/>`;
+  const mark = cross
+    ? `<path d="M4.3 7.6l3.4 3.4M7.7 7.6l-3.4 3.4" stroke="${hole}" stroke-width="1.7" stroke-linecap="round"/>`
+    : `<circle cx="6" cy="9.2" r="1.3" fill="${line ? c : hole}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">${h}
+    <path d="${sh}" fill="none" stroke="${c}" stroke-width="2.2"/>${body}${mark}</g>`;
+}
+const lockBadge = (c, o) => lock(18.5, 17.5, 1, c, o);
+
+/* 右下角圓形徽章 */
+const hole = `<circle cx="24" cy="24" r="8.6" fill="${TILE}"/>`;
+const badge = (c, inner) => `${hole}<circle cx="24" cy="24" r="6.8" fill="${c}"/>${inner}`;
+const xMark = `<path d="M21.6 21.6l4.8 4.8M26.4 21.6l-4.8 4.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`;
+const bolt = `<path d="M25.2 19.2l-4.4 5.6h3.2l-1.2 4 4.4-5.6h-3.2z" fill="#fff"/>`;
+
+const doc = (c = DOC) => `
+  <path d="M7 3h9l7 7v15a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="${c}"/>
+  <path d="M16 3v5a2 2 0 0 0 2 2h5" fill="${FOLD}"/>
+  <path d="M9 15h9M9 19h9M9 23h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`;
+const folder = `<path d="M2 8a2 2 0 0 1 2-2h6.5l2.5 2.5H24a2 2 0 0 1 2 2V24a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="${FOLDER}"/>
+  <path d="M2 12h24" stroke="#D9952A" stroke-width="1.5"/>`;
+
+/* ---- 30 款 ---- */
+const groups = [
+ { title: '垃圾桶加鎖：一看就知道「刪除被鎖住的東西」', items: [
+  ['紅桶＋鎖', '最直接的組合：紅色垃圾桶，右下角一把深灰色的鎖。',
+    shift(trash(R)) + lockBadge(D)],
+  ['深灰桶＋紅鎖', '主角換成鎖：垃圾桶退成深灰，鎖是紅色。',
+    shift(trash(D)) + lockBadge(R)],
+  ['紅桶＋打開的鎖', '鎖是打開的、綠色的，意思是「解開之後就能刪」。',
+    shift(trash(R)) + lockBadge(G, { open: true })],
+  ['線條桶＋紅鎖', '垃圾桶只畫外框，鎖是實心紅色，畫面比較輕。',
+    shift(trashLine(D)) + lockBadge(R)],
+  ['桶身印鎖', '鎖畫在垃圾桶身上，不另外加角標，16 px 也不會擠。',
+    trash(R, null) + lock(10, 13.5, 1, W, { hole: R, halo: null })],
+  ['單色線條', '整個都是深灰線條，跟 Windows 11 選單內建的圖示同一種畫法。',
+    shift(trashLine(D)) + lock(18.5, 17.5, 1, D, { line: true })],
+ ]},
+ { title: '鎖被拿掉：強調「把佔住的程式解開」', items: [
+  ['鎖＋叉', '一個大的紅鎖，鑰匙孔換成叉。',
+    lock(4, 3, 2, R, { cross: true, halo: null })],
+  ['鎖＋斜線', '深灰鎖，上面一條紅色斜線，像「禁止」標誌。',
+    lock(4, 3, 2, D, { halo: null }) +
+    `<path d="M5 5l22 22" stroke="${TILE}" stroke-width="6" stroke-linecap="round"/>
+     <path d="M5 5l22 22" stroke="${R}" stroke-width="3" stroke-linecap="round"/>`],
+  ['斷掉的鎖', '鎖環斷成兩截，意思是鎖已經被破壞。',
+    `<path d="M9 14V9a7 7 0 0 1 9.5-6.6" fill="none" stroke="${R}" stroke-width="3.6"/>
+     <path d="M23 14v-3.5" fill="none" stroke="${R}" stroke-width="3.6"/>
+     <rect x="4" y="14" width="24" height="15" rx="3.5" fill="${R}"/>
+     <circle cx="16" cy="20.3" r="2.3" fill="#fff"/><rect x="15" y="21" width="2" height="4.5" rx="1" fill="#fff"/>`],
+  ['桶＋鑰匙', '垃圾桶旁邊一把黃色鑰匙，意思是「幫你開鎖再刪」。',
+    shift(trash(D)) + hole +
+    `<g fill="none" stroke="${A}" stroke-linecap="round"><circle cx="22.3" cy="22.3" r="3.6" stroke-width="2.4"/>
+     <path d="M25 25l4.6 4.6M27.2 27.2l-2 2" stroke-width="2.4"/></g>`],
+  ['紅圓底白鎖', '紅色圓形底，裡面一把白鎖，鑰匙孔是叉。',
+    `<circle cx="16" cy="16" r="14" fill="${R}"/>` + lock(10, 9.5, 1, W, { cross: true, hole: R, halo: null })],
+  ['鎖＋閃電', '深灰鎖加上黃色閃電角標，意思是「強制解開」。',
+    lock(1.5, 2.5, 1.75, D, { halo: null }) + badge(A, bolt)],
+ ]},
+ { title: '強制結束：強調「關掉佔住檔案的程式」', items: [
+  ['桶＋閃電', '深灰垃圾桶加黃色閃電角標，意思是「強制刪除」。',
+    shift(trash(D)) + badge(A, bolt)],
+  ['桶＋紅叉', '深灰垃圾桶加紅色叉叉角標。',
+    shift(trash(D)) + badge(R, xMark)],
+  ['關掉程式視窗', '一個程式視窗加紅叉，講的是「把佔住的程式關掉」。',
+    `<rect x="2" y="4" width="23" height="19" rx="2.5" fill="${D}"/>
+     <rect x="4" y="9" width="19" height="12" rx="1" fill="#fff"/>
+     <circle cx="5.5" cy="6.5" r="1" fill="#fff"/><circle cx="8.5" cy="6.5" r="1" fill="#fff"/>` + badge(R, xMark)],
+  ['停止標誌', '紅色八角形，中間一個白色垃圾桶。',
+    `<path d="M10.2 2h11.6L30 10.2v11.6L21.8 30H10.2L2 21.8V10.2z" fill="${R}"/>
+     <g transform="translate(8 7.5) scale(.5)">${trash(W, R)}</g>`],
+  ['桶＋鐵鎚', '深灰垃圾桶，旁邊一支黃色鐵鎚。',
+    shift(trash(D)) + hole +
+    `<g transform="rotate(-45 24 24)" fill="${A}"><rect x="18.5" y="17" width="11" height="5" rx="1.2"/>
+     <rect x="22.7" y="21.5" width="2.6" height="9.5" rx="1.2"/></g>`],
+  ['桶＋準星', '深灰垃圾桶加紅色準星，意思是「找出是誰佔住」。',
+    shift(trash(D)) + hole +
+    `<circle cx="24" cy="24" r="4.6" fill="none" stroke="${R}" stroke-width="2"/>
+     <path d="M24 17v3.4M24 27.6V31M17 24h3.4M27.6 24H31" stroke="${R}" stroke-width="2" stroke-linecap="round"/>
+     <circle cx="24" cy="24" r="1.4" fill="${R}"/>`],
+ ]},
+ { title: '檔案和資料夾：強調「被刪的是哪個東西」', items: [
+  ['文件＋鎖', '灰色文件，右下角一把紅鎖。',
+    doc() + lockBadge(R)],
+  ['文件＋紅叉', '灰色文件，右下角紅色叉叉。',
+    doc() + badge(R, xMark)],
+  ['資料夾＋鎖', '黃色資料夾，右下角一把紅鎖；資料夾也能刪，這個比較貼切。',
+    folder + lockBadge(R)],
+  ['文件丟進桶', '垃圾桶蓋子掀開，一份紅色文件正在掉進去。',
+    `<rect x="11.5" y="3" width="10" height="14" rx="1.4" fill="${R}"/>
+     <path d="M14 7h5M14 10h5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M7 15h18l-1.4 12.3a2 2 0 0 1-2 1.7H10.4a2 2 0 0 1-2-1.7z" fill="${D}"/>
+     <g transform="rotate(-28 6 12)"><rect x="5" y="10.5" width="14" height="2.8" rx="1.2" fill="${D}"/></g>
+     <path d="M12.5 19v6M16 19v6M19.5 19v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`],
+  ['資料夾＋紅叉', '黃色資料夾，右下角紅色叉叉。',
+    folder + badge(R, xMark)],
+  ['碎紙機', '文件從上面進去，下面出來變成紙條。',
+    `<rect x="9" y="2" width="14" height="13" rx="1.4" fill="${DOC}"/>
+     <path d="M12 6h8M12 9.5h8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+     <rect x="3" y="13" width="26" height="6" rx="2" fill="${D}"/>
+     <path d="M10.5 21.5v7M14 21.5v5M17.5 21.5v8M21 21.5v6" stroke="${DOC}" stroke-width="2.2" stroke-linecap="round"/>`],
+ ]},
+ { title: '有底色的方塊：像 App 圖示，在選單裡最顯眼', items: [
+  ['紅圓底白桶', '紅色圓形底，裡面白色垃圾桶。',
+    `<circle cx="16" cy="16" r="14.5" fill="${R}"/><g transform="translate(5.6 4.7) scale(.65)">${trash(W, R)}</g>`],
+  ['藍方塊桶＋鎖', '藍色圓角方塊，白色垃圾桶加白鎖。',
+    `<rect x="1" y="1" width="30" height="30" rx="7" fill="${B}"/>
+     <g transform="translate(3 3.8) scale(.62)">${trash(W, B)}</g>` + lock(17.5, 16, .78, W, { hole: B, halo: B })],
+  ['深色方塊紅鎖', '深灰圓角方塊，中間一把打叉的紅鎖。',
+    `<rect x="1" y="1" width="30" height="30" rx="7" fill="${D}"/>` + lock(8, 6.5, 1.33, R, { cross: true, hole: D, halo: null })],
+  ['「刪」字', '紅色圓角方塊，白色的「刪」字。',
+    `<rect x="1" y="1" width="30" height="30" rx="7" fill="${R}"/>
+     <text x="16" y="23.5" text-anchor="middle" font-size="21" font-weight="700" fill="#fff"
+       font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">刪</text>`],
+  ['雙色桶＋鎖', '淺紅色桶身、紅色蓋子，桶身上一把紅鎖。',
+    `<rect x="6" y="7" width="20" height="3" rx="1.2" fill="${R}"/>
+     <path d="M12.5 7V5.5A1.5 1.5 0 0 1 14 4h4a1.5 1.5 0 0 1 1.5 1.5V7" fill="none" stroke="${R}" stroke-width="2"/>
+     <path d="M8 11.5h16l-1.4 15a2.2 2.2 0 0 1-2.2 2h-8.8a2.2 2.2 0 0 1-2.2-2z" fill="${PINK}"/>` +
+    lock(10, 13.5, 1, R, { halo: null })],
+  ['桶＋放大鏡', '深灰垃圾桶加紅色放大鏡，意思是「先查清楚再刪」。',
+    shift(trash(D)) + hole +
+    `<circle cx="22.6" cy="22.6" r="4.2" fill="none" stroke="${R}" stroke-width="2.4"/>
+     <path d="M25.8 25.8l4 4" stroke="${R}" stroke-width="3" stroke-linecap="round"/>`],
+ ]},
+];
+
+const svg = (body, size) => `<svg width="${size}" height="${size}" viewBox="0 0 32 32">${body}</svg>`;
+const all = groups.flatMap(g => g.items);
+
+/* 卡片 */
+let n = 0, html = '';
+for (const g of groups) {
+  html += `<h2>${g.title}</h2><div class="grid">`;
+  for (const [name, desc, body] of g.items) {
+    n++;
+    const sizes = [16, 20, 24, 32].map(s => `<div>${svg(body, s)}<small>${s}</small></div>`).join('');
+    html += `<div class="card" data-i="${n - 1}">
+      <div class="head"><div class="big">${svg(body, 56)}</div>
+        <div><div class="num">#${n}</div><div class="name">${name}</div></div></div>
+      <div class="desc">${desc}</div>
+      <div class="sizes"><div class="tile">${sizes}</div><div class="tile dark">${sizes}</div></div>
+    </div>`;
+  }
+  html += '</div>';
+}
+document.getElementById('groups').innerHTML = html;
+
+/* 右鍵選單預覽 */
+function pick(i) {
+  const [name, desc, body] = all[i];
+  document.getElementById('pickName').textContent = `${i + 1}. ${name}`;
+  document.getElementById('pickDesc').textContent = desc;
+  const menu = `<div><i></i>開啟</div><div><i></i>開啟檔案位置</div><hr>
+    <div class="hi"><i>${svg(body, 16)}</i>代理刪除</div><hr>
+    <div><i></i>剪下</div><div><i></i>複製</div><div><i></i>刪除</div><div><i></i>重新命名</div><hr><div><i></i>內容</div>`;
+  document.getElementById('menuLight').innerHTML = menu;
+  document.getElementById('menuDark').innerHTML = menu;
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('on', +c.dataset.i === i));
+}
+document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => pick(+c.dataset.i)));
+pick(0);
+</script>
+</body>
+</html>

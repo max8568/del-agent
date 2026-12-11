@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ProxyDelete/ProxyDelete.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LockHolder/LockHolder.csproj" />
+    <Project Path="tests/ProxyDelete.Tests/ProxyDelete.Tests.csproj" />
+  </Folder>
+</Solution>
