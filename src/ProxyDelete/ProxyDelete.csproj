@@ -8,7 +8,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <ApplicationIcon>ProxyDelete.ico</ApplicationIcon>
     <AssemblyName>ProxyDelete</AssemblyName>
     <RootNamespace>ProxyDelete</RootNamespace>
     <ApplicationIcon>Assets\ProxyDelete.ico</ApplicationIcon>
